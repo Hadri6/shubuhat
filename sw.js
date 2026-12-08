@@ -1,5 +1,5 @@
 // Offline: app shell cache-first, data stale-while-revalidate (new batches show up on next open).
-const V = "shubuhat-202612070520";
+const V = "shubuhat-202612081208";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "img/sheikh.jpg", "img/icon-192.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
