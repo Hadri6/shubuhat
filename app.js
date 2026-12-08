@@ -58,6 +58,10 @@ async function boot() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T(el.dataset.i18n));
   const [db, vids] = await Promise.all([fetch("data/shubuhat.json").then(r => r.json()), fetch("data/videos.json").then(r => r.json())]);
   DB = db; VIDS = vids;
+  // merged duplicates keep their old ids as aliases: old links and bookmarks still open the merged entry
+  const AL = DB.alias || {};
+  [...saved].forEach(id => { if (AL[id]) { saved.delete(id); saved.add(AL[id]); } });
+  localStorage.setItem("saved", JSON.stringify([...saved]));
   DB.cats.forEach(c => CAT[c.key] = c);
   IDX = DB.items.map(it => ({ it, q: norm(it.q), body: norm([it.a, ...(it.p || []), ...(it.tags || [])].join(" ")) }));
   document.getElementById("updated").textContent = `${T("updated")}: ${new Date(DB.updated).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" })}`;
@@ -232,7 +236,11 @@ function renderList() {
   document.getElementById("more").textContent = LAST.length > state.limit ? T("more") : "";
 }
 
-const BYID = () => (BYID.m ||= Object.fromEntries(DB.items.map(i => [i.id, i])));
+const BYID = () => (BYID.m ||= (() => {
+  const m = Object.fromEntries(DB.items.map(i => [i.id, i]));
+  for (const [old, id] of Object.entries(DB.alias || {})) if (m[id] && !m[old]) m[old] = m[id];
+  return m;
+})());
 
 function renderDetail(id) {
   const it = BYID()[id];
