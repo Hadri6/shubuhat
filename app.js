@@ -3,12 +3,15 @@
 
 const S = {            // UI strings (Arabic default). Other languages: i18n/<lang>.json overrides these keys.
   appName: "شبهات وردود", appSub: "من حوارات الشيخ زين خير الله",
-  tabShubuhat: "الشبهات", tabVideos: "المقاطع", tabSaved: "المحفوظة", tabAbout: "عن الفهرس",
-  heroTitle: "الشبهات التي طُرحت على الشيخ زين خير الله، وكيف ردّ عليها",
+  tabShubuhat: "شبهات غير المسلمين", tabMuslims: "أسئلة المسلمين", tabVideos: "المقاطع", tabSaved: "المحفوظة", tabAbout: "عن الفهرس",
+  heroTitle: "شبهات غير المسلمين التي طُرحت على الشيخ زين خير الله، وكيف ردّ عليها",
+  muslimsTitle: "أسئلة المسلمين التي أجاب عنها الشيخ زين خير الله",
+  muslimsText: "أسئلة طرحها مسلمون على الشيخ في بثوثه: في العقيدة والفقه والقرآن والسنة والأسرة، وكيف يرد المسلم على ما يسمعه. كل سؤال مع خلاصة جوابه ورابط يفتح المقطع عند موضع الجواب",
+  figQuestions: "سؤالاً", searchMuslims: "بحث في أسئلة المسلمين", backMuslims: "أسئلة المسلمين",
   heroText: "كل شبهة مع خلاصة ردّه بلغة واضحة، ورابط يفتح المقطع عند الدقيقة التي بدأ فيها الرد. الشبهات المتكررة جُمعت في مدخل واحد مع كل المقاطع التي ورد فيها",
   figShubuhat: "شبهة", figClips: "إحالة إلى مقطع", figVideos: "مقطع وبث مفهرس",
   search: "بحث في الشبهات", searchVideos: "بحث في عناوين المقاطع",
-  sections: "الأبواب", all: "كل الأبواب", asker: "صاحب الشبهة", anyAsker: "الكل",
+  sections: "الأبواب", all: "كل الأبواب", asker: "صاحب الشبهة", askerM: "السائل", anyAsker: "الكل",
   sortFreq: "الأكثر طرحاً", sortAlpha: "أبجدياً", results: "نتيجة",
   askedTimes: n => n > 1 ? `طُرحت ${n} مرات` : "طُرحت مرة", clipsN: n => `${n} مقطع`,
   noResults: "لا نتائج. جرّب كلمة أقصر أو باباً آخر", more: "عرض المزيد",
@@ -40,7 +43,11 @@ const norm = s => (s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "
   .replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").toLowerCase();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const icon = (id, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const ASKERS = ["نصراني", "ملحد", "لاديني", "يهودي", "شيعي", "قرآني", "مسلم", "هندوسي", "بوذي"];
+const ASKERS = ["نصراني", "ملحد", "لاديني", "يهودي", "هندوسي", "بوذي"];
+const ASKERS_M = ["مسلم", "شيعي", "قرآني"];
+// three sections: caller = shubuhat of non-Muslims, muslim = questions of Muslims, sheikh = his own challenges on the Bible
+const modeOf = it => it.b ? "sheikh" : it.s === "m" ? "muslim" : "caller";
+const MODE_HASH = { caller: "#/", muslim: "#/muslims", sheikh: "#/bible" };
 
 let DB = null, VIDS = {}, CAT = {}, IDX = [];
 const state = { q: "", c: "", k: "", bk: "", sort: "freq", limit: 40, mode: "caller" };
@@ -95,7 +102,7 @@ function route() {
   const { parts, params } = parseHash();
   const sItem = parts[0] === "s" && DB && BYID()[parts[1]];
   const tab = parts[0] === "videos" || parts[0] === "v" ? "videos" : parts[0] === "saved" ? "saved" : parts[0] === "about" ? "about"
-    : parts[0] === "bible" || (sItem && sItem.b) ? "bible" : "home";
+    : parts[0] === "bible" || (sItem && sItem.b) ? "bible" : parts[0] === "muslims" || (sItem && modeOf(sItem) === "muslim") ? "muslims" : "home";
   document.querySelectorAll(".tabs a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${T("appName")} · فهرس حوارات الشيخ زين خير الله`;
   if (parts[0] === "s" && parts[1]) return renderDetail(parts[1]);
@@ -105,7 +112,7 @@ function route() {
   if (parts[0] === "about") return renderAbout();
   state.q = params.get("q") || ""; state.c = params.get("c") || ""; state.k = params.get("k") || "";
   state.bk = params.get("b") || ""; state.sort = params.get("s") || "freq"; state.limit = 40;
-  state.mode = parts[0] === "bible" ? "sheikh" : "caller";
+  state.mode = parts[0] === "bible" ? "sheikh" : parts[0] === "muslims" ? "muslim" : "caller";
   renderHome();
 }
 
@@ -114,7 +121,7 @@ function setHome(patch) {
   const p = new URLSearchParams();
   if (state.q) p.set("q", state.q); if (state.c) p.set("c", state.c); if (state.k) p.set("k", state.k);
   if (state.sort !== "freq") p.set("s", state.sort); if (state.bk) p.set("b", state.bk);
-  history.replaceState(null, "", (sheikhMode() ? "#/bible" : "#/") + (p.toString() ? "?" + p : ""));
+  history.replaceState(null, "", MODE_HASH[state.mode] + (p.toString() ? "?" + p : ""));
   state.limit = 40;
   renderResults();
 }
@@ -123,7 +130,7 @@ function filtered({ ignoreCat = false } = {}) {
   const terms = norm(state.q).split(/\s+/).filter(Boolean);
   let out = [];
   for (const r of IDX) {
-    if (!!r.it.b !== sheikhMode()) continue;
+    if (modeOf(r.it) !== state.mode) continue;
     if (state.bk && !(r.it.bk || []).includes(state.bk)) continue;
     if (!ignoreCat && state.c && r.it.c !== state.c) continue;
     if (state.k && !(r.it.k || []).includes(state.k)) continue;
@@ -151,25 +158,25 @@ function highlight(text) {
 }
 
 function renderHome() {
-  const st = DB.stats, sm = sheikhMode();
-  const mine = DB.items.filter(it => !!it.b === sm);
+  const sm = sheikhMode(), mm = state.mode === "muslim";
+  const mine = DB.items.filter(it => modeOf(it) === state.mode);
   const vidsN = new Set(mine.flatMap(it => it.clips.map(c => c.v))).size;
   $view.innerHTML = `
   <section class="intro enter">
     <div>
-      <h1>${T(sm ? "bibleTitle" : "heroTitle")}</h1>
-      <p>${T(sm ? "bibleText" : "heroText")}</p>
+      <h1>${T(sm ? "bibleTitle" : mm ? "muslimsTitle" : "heroTitle")}</h1>
+      <p>${T(sm ? "bibleText" : mm ? "muslimsText" : "heroText")}</p>
       <div class="figures">
-        <div class="figure"><b>${num(mine.length)}</b><span>${T(sm ? "figIssues" : "figShubuhat")}</span></div>
+        <div class="figure"><b>${num(mine.length)}</b><span>${T(sm ? "figIssues" : mm ? "figQuestions" : "figShubuhat")}</span></div>
         <div class="figure"><b>${num(mine.reduce((s, it) => s + it.clips.length, 0))}</b><span>${T("figClips")}</span></div>
-        <div class="figure"><b>${num(sm ? vidsN : st.indexedVideos)}</b><span>${T("figVideos")}</span></div>
+        <div class="figure"><b>${num(vidsN)}</b><span>${T("figVideos")}</span></div>
       </div>
     </div>
     <div class="portrait"><img src="img/sheikh.jpg" alt="الشيخ زين خير الله" width="132" height="132"></div>
   </section>
   <label class="searchbar ${state.q ? "has-q" : ""}">
     ${icon("search")}
-    <input id="q" type="search" placeholder="${T(sm ? "searchBible" : "search")}" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="search" placeholder="${T(sm ? "searchBible" : mm ? "searchMuslims" : "search")}" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search">
     <button class="clear-btn" type="button" aria-label="مسح">${icon("close")}</button>
   </label>
   <div class="chips" id="chips"></div>
@@ -177,7 +184,7 @@ function renderHome() {
   <div class="layout">
     <aside class="side">
       <div class="group"><h2>${T("sections")}</h2><ul class="cat-list" id="cats"></ul></div>
-      <div class="group"><h2>${T(sm ? "book" : "asker")}</h2><select class="select" id="k"></select></div>
+      <div class="group"><h2>${T(sm ? "book" : mm ? "askerM" : "asker")}</h2><select class="select" id="k"></select></div>
     </aside>
     <section>
       <div class="toolbar"><span class="count" id="count"></span><select class="select" id="s"></select></div>
@@ -195,7 +202,7 @@ function renderHome() {
   const askerOpts = sm
     ? `<option value="">${T("anyBook")}</option>` + Object.keys(books).sort((a, b) => books[b] - books[a])
         .map(b => `<option value="${esc(b)}" ${state.bk === b ? "selected" : ""}>${esc(b)} (${num(books[b])})</option>`).join("")
-    : `<option value="">${T("asker")}: ${T("anyAsker")}</option>` + ASKERS.map(a => `<option ${state.k === a ? "selected" : ""}>${a}</option>`).join("");
+    : `<option value="">${T(mm ? "askerM" : "asker")}: ${T("anyAsker")}</option>` + (mm ? ASKERS_M : ASKERS).map(a => `<option ${state.k === a ? "selected" : ""}>${a}</option>`).join("");
   const sortOpts = `<option value="freq">${T("sortFreq")}</option><option value="alpha" ${state.sort === "alpha" ? "selected" : ""}>${T("sortAlpha")}</option>`;
   for (const id of ["k", "k-m"]) { const el = document.getElementById(id); el.innerHTML = askerOpts; el.onchange = () => setHome(sm ? { bk: el.value } : { k: el.value }); }
   for (const id of ["s", "s-m"]) { const el = document.getElementById(id); el.innerHTML = sortOpts; el.onchange = () => setHome({ sort: el.value }); }
@@ -250,7 +257,7 @@ function renderDetail(id) {
   const other = refs.filter(r => r.type !== "quran");
   document.title = `${it.q} · ${T("appName")}`;
   $view.innerHTML = `
-  <a class="back" href="${it.b ? "#/bible" : "#/"}${it.c ? "?c=" + it.c : ""}">${icon("back", "ic-dir")}${esc(it.b ? T("tabBible") : (CAT[it.c]?.name || T("backToList")))}</a>
+  <a class="back" href="${MODE_HASH[modeOf(it)]}${it.c ? "?c=" + it.c : ""}">${icon("back", "ic-dir")}${esc(it.b ? T("tabBible") : modeOf(it) === "muslim" ? T("backMuslims") + " · " + (CAT[it.c]?.name || "") : (CAT[it.c]?.name || T("backToList")))}</a>
   <div class="detail enter">
     <article class="doc">
       <div class="kicker"><span>${esc(CAT[it.c]?.name || "")}</span>${it.b ? `<span class="sep">${T("raisedBySheikh")}</span>` : ""}<span class="sep">${T("askedTimes", it.n)}</span>${!it.b && (it.k || []).length ? `<span class="sep">${esc(it.k.join("، "))}</span>` : ""}</div>
