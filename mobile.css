@@ -1,0 +1,75 @@
+/* mobile.css: the phone pass (owned by C3). Loaded after styles.css.
+   Feature modules inject their own <style> after this file, so every rule here is prefixed with :root to win
+   without !important. Logical properties only, so the same rules hold once the UI is translated to an LTR language.
+   Targets: 44px touch targets, 16px body text and inputs (no iOS zoom on focus), the search box and the
+   main actions within thumb reach, safe-area insets, no horizontal scroll. */
+
+/* safe areas (notch, home indicator) on every width */
+:root .shell { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+:root .toast { inset-block-end: calc(24px + env(safe-area-inset-bottom)); }
+:root .updbar { inset-block-end: calc(16px + env(safe-area-inset-bottom)); }
+:root img, :root iframe, :root video { max-inline-size: 100%; }
+:root .player { max-inline-size: 100%; }
+
+@media (max-width: 860px) {
+  :root .top { padding-block-start: max(12px, env(safe-area-inset-top)); }
+
+  /* --- text: 16px for anything read as a paragraph, and for every field --- */
+  :root input, :root select, :root textarea, :root .select { font-size: 16px; }
+  :root .card p, :root .intro p, :root .prose p, :root .prose li { font-size: 16px; }
+  :root .note, :root .clip-note, :root .hv-sub { font-size: 14px; line-height: 1.6; }
+  :root .chip .n, :root .ev-chips .n, :root .clip .k { font-size: 13px; }
+  :root .hv-head p { font-size: 16px; }
+  :root .hv .hv-sub { font-size: 14px; line-height: 1.6; }
+
+  /* --- touch targets: 44px tall, never narrower than 44px --- */
+  :root .chip, :root .ev-chips a, :root .sc-row a, :root .pp-row a, :root .hv-filters a { min-block-size: 44px; min-inline-size: 44px; }
+  :root .chip { block-size: 44px; }
+  :root .back { min-block-size: 44px; padding-block: 8px; margin-block-end: 8px; }
+  :root .sc-home { min-block-size: 44px; }
+  :root summary { min-block-size: 44px; padding-block: 10px; box-sizing: border-box; }   /* keeps display:list-item so the disclosure marker stays */
+  :root .updbar button { min-block-size: 44px; }
+  :root .sc-lessons a { display: flex; align-items: center; min-block-size: 44px; }
+  :root .sc-head .meta a, :root td a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; justify-content: center; }
+  :root .clear-btn { inline-size: 44px; block-size: 44px; padding: 0; display: none; place-items: center; margin-inline-end: -8px; }
+  :root .searchbar.has-q .clear-btn { display: grid; }
+  /* the whole bar is the target: the field fills it instead of sitting as a 29px strip in the middle */
+  :root .searchbar { block-size: 52px; }
+  :root .searchbar input { align-self: stretch; block-size: auto; }
+
+  /* --- home: the search box reaches the first screen, then stays at the top while the results scroll --- */
+  :root .intro { grid-template-columns: 1fr; margin-block-end: 16px; }
+  :root .intro .portrait { display: none; }          /* the same photo is already in the header */
+  :root .intro h1 { font-size: 20px; }
+  :root .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block-start: 12px; }
+  :root .figure b { font-size: 18px; }
+  :root .figure span { font-size: 13px; line-height: 1.4; display: block; }
+  :root main > .searchbar, :root .ev-find {
+    position: sticky; inset-block-start: max(8px, env(safe-area-inset-top)); z-index: 4;
+    box-shadow: 0 0 0 8px var(--bg), 0 8px 16px -12px rgba(0, 0, 0, .35);
+  }
+  /* the category row scrolls sideways: fade its far edge so it reads as "more this way" */
+  :root .chips { scroll-padding-inline: 16px; padding-block-end: 4px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }
+  :root[dir="ltr"] .chips { -webkit-mask-image: linear-gradient(to left, transparent, #000 32px); mask-image: linear-gradient(to left, transparent, #000 32px); }
+
+  /* --- entry page: watch / share / save stay under the thumb while the answer is read --- */
+  /* the bar bleeds past the card (16px padding + 1px border) and the page gutter to the screen edges; the bleed is
+     symmetric, so physical sides are fine here and follow the notch insets on each side */
+  :root .detail { grid-template-columns: minmax(0, 1fr); }
+  :root .doc .actions {
+    position: sticky; inset-block-end: 0; z-index: 3;
+    margin-left: calc(-17px - max(16px, env(safe-area-inset-left)));
+    margin-right: calc(-17px - max(16px, env(safe-area-inset-right)));
+    padding: 8px max(16px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: var(--surface); border-block-start: 1px solid var(--line);
+    display: flex; flex-wrap: nowrap; gap: 8px;
+  }
+  :root .doc .actions > * { flex: 0 0 auto; justify-content: center; padding-inline: 12px; white-space: nowrap; }
+  :root .doc .actions > :first-child { flex: 1 1 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* the share sheet and the live room carry their own phone rules (features/share.js, features/live.js) */
+
+  /* long words (URLs, references) never push the page sideways */
+  :root .doc, :root .card, :root .prose { overflow-wrap: anywhere; }
+}
