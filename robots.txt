@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hadri6.github.io/shubuhat/sitemap.xml

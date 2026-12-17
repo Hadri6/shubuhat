@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شبهات وردود · فهرس حوارات الشيخ زين خير الله</title>
-<meta name="description" content="فهرس غير رسمي يجمع الشبهات التي طُرحت على الشيخ زين خير الله في بثوثه وحواراته، مع خلاصة ردّه ورابط المقطع عند موضع الرد">
+<meta name="description" content="فهرس مستقل غير رسمي يجمع الشبهات والأسئلة التي طُرحت على الشيخ زين خير الله في بثوثه وحواراته، مع خلاصة ردّه ورابط يفتح الحوار الذي أُخذت منه">
+<link rel="canonical" href="https://hadri6.github.io/shubuhat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="شبهات وردود">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://hadri6.github.io/shubuhat/">
+<meta property="og:title" content="شبهات وردود · فهرس حوارات الشيخ زين خير الله">
+<meta property="og:description" content="فهرس مستقل غير رسمي: الشبهات والأسئلة التي طُرحت على الشيخ زين خير الله، مع خلاصة ردّه ورابط الحوار الذي أُخذت منه">
+<meta property="og:image" content="https://hadri6.github.io/shubuhat/img/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="شعار شبهات وردود">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="شبهات وردود · فهرس حوارات الشيخ زين خير الله">
+<meta name="twitter:description" content="فهرس مستقل غير رسمي: الشبهات والأسئلة التي طُرحت على الشيخ زين خير الله، مع خلاصة ردّه ورابط الحوار الذي أُخذت منه">
+<meta name="twitter:image" content="https://hadri6.github.io/shubuhat/img/icon-512.png">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161614" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,13 +37,14 @@
       <img class="avatar" src="img/sheikh.jpg" alt="الشيخ زين خير الله" width="44" height="44">
       <span class="brand-text">
         <span class="brand-name" data-i18n="appName">شبهات وردود</span>
-        <span class="brand-sub" data-i18n="appSub">من حوارات الشيخ زين خير الله</span>
+        <span class="brand-sub"><span data-i18n="appSub">من حوارات الشيخ زين خير الله</span> · <span class="unofficial" data-i18n="unofficial">فهرس مستقل غير رسمي</span></span>
       </span>
     </a>
     <nav class="tabs" aria-label="الأقسام">
-      <a href="#/" data-tab="home" data-i18n="tabShubuhat">شبهات غير المسلمين</a>
-      <a href="#/muslims" data-tab="muslims" data-i18n="tabMuslims">أسئلة المسلمين</a>
-      <a href="#/bible" data-tab="bible" data-i18n="tabBible">إشكالات على الكتاب المقدس</a>
+      <a href="#/" data-tab="home" class="primary"><span class="tl" data-i18n="tabShubuhat">شبهات غير المسلمين</span><span class="ts" data-i18n="tabShubuhatShort">الشبهات</span></a>
+      <a href="#/muslims" data-tab="muslims" class="primary"><span class="tl" data-i18n="tabMuslims">أسئلة المسلمين</span><span class="ts" data-i18n="tabMuslimsShort">أسئلة المسلمين</span></a>
+      <a href="#/bible" data-tab="bible" class="primary"><span class="tl" data-i18n="tabBible">إشكالات على الكتاب المقدس</span><span class="ts" data-i18n="tabBibleShort">الكتاب المقدس</span></a>
+      <a href="#/tools" data-tab="tools" data-i18n="tabTools">أدوات</a>
       <a href="#/videos" data-tab="videos" data-i18n="tabVideos">المقاطع</a>
       <a href="#/saved" data-tab="saved" data-i18n="tabSaved">المحفوظة</a>
       <a href="#/about" data-tab="about" data-i18n="tabAbout">عن الفهرس</a>
@@ -38,7 +54,7 @@
   <main id="view" tabindex="-1"></main>
 
   <footer class="foot">
-    <span data-i18n="footNote">فهرس غير رسمي. الخلاصات مستخرجة من تفريغ المقاطع، والمرجع كلام الشيخ في المقطع نفسه</span>
+    <span data-i18n="footNote">فهرس مستقل غير رسمي. الخلاصات مستخرجة من تفريغ المقاطع، والمرجع كلام الشيخ في المقطع نفسه</span>
     <span class="meta" id="updated"></span>
   </footer>
 </div>
@@ -57,5 +73,13 @@
 </template>
 
 <script src="app.js" defer></script>
+<!-- feature modules: each registers itself on window.SH (see the contract at the top of app.js) -->
+<script src="search.js" defer></script>
+<script src="features/evidence.js" defer></script>
+<script src="features/live.js" defer></script>
+<script src="features/share.js" defer></script>
+<script src="features/school.js" defer></script>
+<script src="features/prep.js" defer></script>
+<script src="features/harvest.js" defer></script>
 </body>
 </html>
