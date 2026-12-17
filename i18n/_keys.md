@@ -28,7 +28,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | appName | text | شبهات وردود | app.js, features/evidence.js, features/live.js, features/share.js |
 | appSub | text | من حوارات الشيخ زين خير الله | app.js, features/share.js |
 | arabicOriginal | text | الأصل العربي | app.js |
-| asker | text | صاحب الشبهة | app.js |
+| asker | text | صاحب الشبهة | app.js, search.js |
 | askerM | text | السائل | app.js |
 | at | template | عند {0} | app.js, search.js, features/evidence.js, features/harvest.js, features/prep.js, features/school.js, features/share.js |
 | backMuslims | text | أسئلة المسلمين | app.js |
@@ -65,7 +65,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | listSep | text | ،  | app.js |
 | live | text | بث | app.js, features/evidence.js, features/harvest.js, features/live.js, features/share.js |
 | loadError | text | تعذّر تحميل البيانات | app.js |
-| more | text | عرض المزيد | app.js, features/evidence.js, features/harvest.js, features/prep.js |
+| more | text | عرض المزيد | app.js, search.js, features/evidence.js, features/harvest.js, features/prep.js |
 | muslimsText | text | أسئلة طرحها مسلمون على الشيخ في بثوثه: في العقيدة والفقه والقرآن والسنة والأسرة، وكيف ي… | app.js |
 | muslimsTitle | text | أسئلة المسلمين التي أجاب عنها الشيخ زين خير الله | app.js |
 | navLabel | text | الأقسام | app.js |
@@ -95,7 +95,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | searchMuslims | text | بحث في أسئلة المسلمين | app.js |
 | searchVideos | text | بحث في عناوين المقاطع | app.js |
 | sections | text | الأبواب | app.js, search.js |
-| share | text | مشاركة | app.js, features/live.js, features/share.js |
+| share | text | مشاركة | app.js, search.js, features/live.js, features/share.js |
 | sheikhName | text | الشيخ زين خير الله | app.js |
 | short | text | قصير | app.js, search.js, features/harvest.js, features/prep.js, features/share.js |
 | showAll | template | عرض كل المواضع ({0}) | app.js |
