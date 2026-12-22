@@ -50,7 +50,7 @@ const S = {
   },
   // "111 موضعاً في 98 مقطعاً": {0} = count(n, "place"), {1} = count(nv, "clip", gen)
   placesInTpl: "{0} في {1}",
-  noResults: "لا نتائج. جرّب كلمة أقصر أو باباً آخر", more: "عرض المزيد",
+  noResults: "لا نتائج. جرّب كلمة أقصر أو باباً آخر", notFound: "لم نجد هذه الصفحة. ربما نُقلت أو حُذفت", goHome: "إلى الصفحة الأولى", more: "عرض المزيد",
   backToList: "شبهات غير المسلمين", theAnswer: "خلاصة الرد", points: "نقاط الرد", evidence: "الأدلة التي ذكرها",
   evidenceHere: "الأدلة التي ذكرها في هذا الحوار", evidenceOther: "أدلة ذكرها في حوارات أخرى عن المسألة نفسها",
   whereAnswered: "أين ردّ عليها", watchHere: "شاهد هنا", openYoutube: "افتح في يوتيوب",
@@ -280,6 +280,14 @@ async function boot() {
   registerSW();  // before the data download, so the first visit is already controlled on the next open
   const [tr, db, vids, avail] = await Promise.all([loadLanguage(), getJSON("data/shubuhat.json"), getJSON("data/videos.json"),
     getJSON("i18n/index.json")]);
+  // a language whose interface is not published yet: back to Arabic, and do not remember it (index read, language not in it)
+  if (LANG !== "ar" && avail && !(avail.langs || {})[LANG]) {
+    try { localStorage.removeItem("lang"); } catch { /* private mode */ }
+    const u = new URL(location.href);
+    if (!u.searchParams.has("lang")) return location.reload();
+    u.searchParams.delete("lang");
+    return location.replace(u.href);
+  }
   if (!db) throw new Error("data/shubuhat.json");
   translateStatic();
   langPicker(Object.keys((avail && avail.langs) || {}));
@@ -345,6 +353,9 @@ function parseHash() {
   return { parts: path.split("/").filter(Boolean), params: new URLSearchParams(qs || "") };
 }
 
+const renderMissing = () => { $view.innerHTML = `<div class="empty"><p>${T("notFound")}</p><p><a class="btn" href="#/">${T("goHome")}</a></p></div>`; scrollTo(0, 0); };
+const PAGES = ["s", "v", "videos", "saved", "about", "bible", "muslims"];
+
 function route() {
   const { parts, params } = parseHash();
   const ext = parts[0] === "tools" ? { tab: "tools", render: renderTools } : SH.routes[parts[0]];
@@ -359,6 +370,7 @@ function route() {
     : parts[0] === "bible" || (sItem && sItem.b) ? "bible" : parts[0] === "muslims" || (sItem && modeOf(sItem) === "muslim") ? "muslims" : "home";
   document.querySelectorAll(".tabs a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = T("docTitle", T("appName"));
+  if (parts[0] && !PAGES.includes(parts[0])) return renderMissing();
   if (parts[0] === "s" && parts[1]) return renderDetail(parts[1]);
   if (parts[0] === "v" && parts[1]) return renderVideo(parts[1]);
   if (parts[0] === "videos") return renderVideos(params.get("q") || "");
@@ -523,7 +535,7 @@ const BYID = () => (BYID.m ||= (() => {
 
 function renderDetail(id) {
   const it = BYID()[id];
-  if (!it) { $view.innerHTML = `<div class="empty">${T("noResults")}</div>`; return; }
+  if (!it) return renderMissing();
   const refs = it.refs || [];
   // refs[:pr] were cited in the dialogue the summary comes from; the rest in other dialogues of the same entry
   const pr = it.pr ?? refs.length;
@@ -690,7 +702,7 @@ function renderVideos(q) {
     document.getElementById("vcount").textContent = count(rows.length, "result");
     document.getElementById("vlist").innerHTML = ""; shown = 0; page();
   };
-  $view.innerHTML = `<label class="searchbar">${icon("search")}<input id="vq" type="search" placeholder="${T("searchVideos")}" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>
+  $view.innerHTML = `<div class="prose"><h1>${T("tabVideos")}</h1></div><label class="searchbar">${icon("search")}<input id="vq" type="search" placeholder="${T("searchVideos")}" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>
     <div class="toolbar vtoolbar"><span class="count" id="vcount"></span></div><div id="vlist" class="vlist"></div><div class="more" id="vmore"></div>`;
   const inp = document.getElementById("vq"); let tm;
   inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { q = inp.value; history.replaceState(null, "", "#/videos" + (q ? "?q=" + encodeURIComponent(q) : "")); draw(); }, 150); };
@@ -703,7 +715,8 @@ function renderVideos(q) {
 }
 
 function renderVideo(vid) {
-  const v = VIDS[vid] || [vid, "video"];
+  if (!VIDS[vid]) return renderMissing();
+  const v = VIDS[vid];
   const items = DB.items.filter(it => it.clips.some(c => c.v === vid))
     .map(it => [it.clips.find(c => c.v === vid).t || 0, it]).sort((a, b) => a[0] - b[0]);
   $view.innerHTML = `<a class="back" href="#/videos">${icon("back", "ic-dir")}${T("tabVideos")}</a>
@@ -723,7 +736,7 @@ function renderTools() {
 
 function renderSaved() {
   const items = DB.items.filter(it => saved.has(it.id));
-  $view.innerHTML = items.length ? `<div class="list enter">${items.map(card).join("")}</div>` : `<div class="empty">${T("noSaved")}</div>`;
+  $view.innerHTML = `<div class="prose"><h1>${T("tabSaved")}</h1></div>` + (items.length ? `<div class="list enter">${items.map(card).join("")}</div>` : `<div class="empty">${T("noSaved")}</div>`);
 }
 
 function renderAbout() {

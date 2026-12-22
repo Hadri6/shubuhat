@@ -56,6 +56,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | footNote | text | فهرس مستقل غير رسمي. الخلاصات مستخرجة من تفريغ المقاطع، والمرجع كلام الشيخ في المقطع نفسه | app.js |
 | fromStart | text | من أول المقطع | app.js |
 | fromVideo | text | ما ورد في هذا المقطع | app.js |
+| goHome | text | إلى الصفحة الأولى | app.js |
 | heroText | text | مع كل شبهة خلاصة ردّه بلغة واضحة، ورابط يفتح الحوار الذي أُخذت منه الخلاصة عند طرح السؤ… | app.js |
 | heroTitle | text | شبهات غير المسلمين التي طُرحت على الشيخ زين خير الله، وكيف ردّ عليها | app.js |
 | hideArabic | text | أخفِ الأصل العربي | app.js |
@@ -72,6 +73,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | navLabel | text | الأقسام | app.js |
 | noResults | text | لا نتائج. جرّب كلمة أقصر أو باباً آخر | app.js, features/harvest.js, features/live.js |
 | noSaved | text | لم تحفظ شيئاً بعد. اضغط «حفظ» في صفحة أي شبهة | app.js |
+| notFound | text | لم نجد هذه الصفحة. ربما نُقلت أو حُذفت | app.js |
 | offlineReady | text | محفوظ على الجهاز، يعمل دون اتصال | app.js |
 | openYoutube | text | افتح في يوتيوب | app.js |
 | origLabel | text | النص الأصلي | app.js |
@@ -189,8 +191,10 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | ask_n2 | text | لا تكتب اسمك ولا رقمك ولا أي وسيلة للتواصل معك | features/ask.js |
 | ask_n3 | text | قد ينشر الشيخ السؤال وجوابه لاحقاً، دون أي شيء يدل عليك | features/ask.js |
 | ask_n4 | text | يمكنك حذف سؤالك في أي وقت | features/ask.js |
+| ask_near | template | وجدنا {0} قد يكون فيها جوابك | features/ask.js |
+| ask_near_go | text | راجعها أولاً | features/ask.js |
 | ask_new | text | اكتب سؤالاً آخر | features/ask.js |
-| ask_none | text | لم أجد جوابي | features/ask.js |
+| ask_none | text | لم أجد جوابي، أرسل السؤال | features/ask.js |
 | ask_nothing | text | لم نجد في الفهرس ما يشبه سؤالك | features/ask.js |
 | ask_one_load | text | نجلب السؤال | features/ask.js |
 | ask_open | text | إن لم تجد جوابك فيها، فأرسل سؤالك إليه من هذه الصفحة | features/ask.js |

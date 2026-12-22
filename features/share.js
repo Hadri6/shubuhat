@@ -293,6 +293,7 @@ let dlg = null, cur = null, cardUrl = null, cardFile = null;
 function sheet() {
   if (dlg) return dlg;
   style(); icons();
+  addEventListener("hashchange", () => { if (dlg.open) dlg.close(); });   // the phone's back button must not leave it over another page
   dlg = document.createElement("dialog"); dlg.className = "shx"; dlg.setAttribute("aria-labelledby", "shx-t");
   dlg.innerHTML = `<div class="shx-in">
     <div class="shx-hd"><div><h2 id="shx-t">${SH.esc(tt("share_title"))}</h2><p id="shx-q"></p></div>
