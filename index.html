@@ -53,6 +53,50 @@
     </nav>
   </header>
 
+  <!-- sheikh-letter:start (temporary) -->
+  <style>
+    .letter { margin-top: 24px; padding: 24px; background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-panel); line-height: 1.8; }
+    .letter[hidden] { display: none; }
+    .letter h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; line-height: 1.4; color: var(--accent-ink); }
+    .letter h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 600; }
+    .letter p { margin: 0 0 8px; max-width: 70ch; }
+    .letter ul { margin: 0; padding-inline-start: 20px; max-width: 70ch; }
+    .letter li { margin-bottom: 4px; }
+    .letter-contact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .letter-contact a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: var(--r-ctrl); color: var(--accent-ink); font-weight: 500; }
+    .letter-contact a:first-child { background: var(--accent); color: var(--on-accent); }
+    .letter-contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 560px) { .letter { margin-top: 16px; padding: 16px; } .letter-contact a { flex: 1 1 100%; justify-content: center; } }
+  </style>
+  <aside class="letter" id="sheikh-letter" lang="ar" dir="rtl" aria-labelledby="sheikh-letter-title" data-nosnippet>
+    <h2 id="sheikh-letter-title">مرحباً شيخ زين</h2>
+    <p>هذا الموقع هدية لك، وهو نتاج علمك ودراستك واجتهادك. عملنا عليه بكل احترافية، وسيستمر دعمه إلى ما شاء الله. هدفه أن يكون فهرساً لأجوبتك الذكية، ومرجعاً شاملاً لمن أراد أن يتعلّم أو يتفقّه أو يعتنق الإسلام.</p>
+    <h3>بعد موافقتك، إن شاء الله</h3>
+    <ul>
+      <li>نترجم الموقع إلى لغات العالم المهمة، ليستفيد منه المسلمون وغير المسلمين.</li>
+      <li>نفهرسه في جوجل، فمن يبحث عن شبهة أجبتَ عنها يظهر له ردّك.</li>
+      <li>نتيح للقرّاء في الفترة الأولى الإبلاغ عن أي خطأ لنصحّحه، ولا نتوقع أخطاءً إن شاء الله.</li>
+      <li>نبني لك لوحة إدارة تعدّل منها بنفسك بسرعة، وفيها إحصاءات الزوار وأماكن زياراتهم.</li>
+    </ul>
+    <h3>الموقع لك بالكامل</h3>
+    <p>سأسلّمك جميع كلمات المرور، ولن أتدخل إلا بما تطلبه أنت شخصياً. ويمكنك طلب أي تعديل، أو نقل المحتوى كاملاً إلى خادم خاص بك. ينتهي دوري عند اكتمال الموقع، ولا أظهر بعدها إلا للدعم الفني الطارئ.</p>
+    <p>لا نريد جزاءً ولا شكوراً، إنما نريد دعمك ومشاركتك الأجر. ورجائي أن تعلن أن هذه المنصة تابعة لك وتنشرها على نطاق واسع، وألا تذكر اسمي على الإطلاق.</p>
+    <p>أنتظر رأيك ورؤيتك للموضوع. يمكنك مراسلتنا على تيكتوك أو واتساب:</p>
+    <div class="letter-contact">
+      <a href="https://www.tiktok.com/@auctum_gmbh" target="_blank" rel="noopener nofollow">تيكتوك <bdi dir="ltr">@auctum_gmbh</bdi></a>
+      <a href="https://wa.me/4917655402854" target="_blank" rel="noopener nofollow">واتساب <bdi dir="ltr">+49 176 55402854</bdi></a>
+    </div>
+  </aside>
+  <script>
+    // the letter belongs to the first page only
+    (function () {
+      var el = document.getElementById("sheikh-letter");
+      function show() { el.hidden = !/^#?\/?$/.test(location.hash); }
+      addEventListener("hashchange", show); show();
+    })();
+  </script>
+  <!-- sheikh-letter:end -->
+
   <main id="view" tabindex="-1"></main>
 
   <footer class="foot">
