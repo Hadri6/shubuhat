@@ -54,7 +54,7 @@ const S = {
   backToList: "شبهات غير المسلمين", theAnswer: "خلاصة الرد", points: "نقاط الرد", evidence: "الأدلة التي ذكرها",
   evidenceHere: "الأدلة التي ذكرها في هذا الحوار", evidenceOther: "أدلة ذكرها في حوارات أخرى عن المسألة نفسها",
   whereAnswered: "أين ردّ عليها", watchHere: "شاهد هنا", openYoutube: "افتح في يوتيوب",
-  share: "مشاركة", watchAnswer: "شاهد الحوار", save: "حفظ", saved: "محفوظة", copied: "نُسخ الرابط", updateReady: "أُضيفت شبهات وردود جديدة", updateNow: "تحديث", offlineReady: "محفوظ على الجهاز، يعمل دون اتصال", citedIn: "ذكره في",
+  share: "مشاركة", watchAnswer: "شاهد الحوار", save: "حفظ", saved: "محفوظة", copied: "نُسخ الرابط", updateReady: "أُضيفت شبهات وردود جديدة", updateNow: "تحديث", offlineReady: "محفوظ على الجهاز، يعمل دون اتصال", citedIn: "ذكره في", askerCited: "ذكرها السائل",
   srcTitle: "مصدر هذه الخلاصة", srcTitleB: "مصدر هذا الإشكال",
   srcNote: "أُخذت الخلاصة من هذا الحوار. يبدأ {0} بطرح السؤال، ثم يأتي الرد",
   srcNoteB: "هنا طرح الشيخ الإشكال، ويبدأ الموضع {0}", fromStart: "من أول المقطع", at: "عند {0}",
@@ -616,7 +616,7 @@ function refsHtml(refs, opts = {}) {
     const span = r.to ? `${num(r.ayah)}–${num(r.to)}` : num(r.ayah);
     const where = tr ? T("quranRef", tr.surah || r.surahName, digits(r.key + (r.to ? "-" + r.to : ""))) : `${r.surahName} · ${T("verseNum")} ${span}`;
     return `<blockquote class="verse"><q lang="ar" dir="rtl">${esc(r.text)} ۝${num(r.to || r.ayah)}</q>${tr ? `<p class="meaning">${esc(tr.text)}</p>` : ""}
-      <cite>${esc(where)}${tr && tr.name ? ` · ${esc(tr.name)}` : ""}</cite>${src(r)}</blockquote>`;
+      <cite>${esc(where)}${tr && tr.name ? ` · ${esc(tr.name)}` : ""}${r.who === "asker" ? ` · ${T("askerCited")}` : ""}</cite>${src(r)}</blockquote>`;
   }).join("")
     + other.map(r => {
       if (r.type !== "bible")

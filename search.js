@@ -835,7 +835,8 @@ function verses() {
       if (k && k.kind === "b" && name && !TR.books[k.book]) TR.books[k.book] = name;
     }
     addNames();   // the translation's surah names are searchable too
-    if (TR.q || TR.b) { REFTEXT = null; CACHE = { q: null }; for (const r of RECORDS) if (r.all !== undefined) addTr(r); }
+    // records prepared before the translations arrived: prepared again from scratch, as for search.json
+    if (TR.q || TR.b) { if (PREPPED) reset(); else { REFTEXT = null; CACHE = { q: null }; } late(); }
     return TR;
   });
 }
@@ -953,27 +954,30 @@ function build(items) {
   addNames();
   if (!isAr()) verses();
   RECORDS = items.map((it, i) => ({ it, i })); BYIT = null;
-  REFIDX = null; REFTEXT = null; PREPPED = 0; CACHE = { q: null }; VOC = new Map(); VKEYS = null; TOKCACHE = new Map(); OFF = null;
-  // normalise while the user reads the page, in small slices so scrolling stays smooth
+  reset();
+  return RECORDS;
+}
+/* forget everything derived from the records (normalised fields, the token index, the answer text, cached rankings) and
+   normalise again while the user reads the page, in small slices so scrolling stays smooth. Also when search.json
+   arrives after records were prepared: each record is then prepared once more from scratch, exactly as if the file
+   had been there first, so the results never depend on what loaded first (Astra round 2, item 10) */
+let PREPGEN = 0;
+function reset() {
+  for (const r of RECORDS) r.all = undefined;
+  REFIDX = null; REFTEXT = null; PREPPED = 0; CACHE = { q: null }; QC = { q: null }; VOC = new Map(); VKEYS = null; TOKCACHE = new Map();
+  OFF = null; BODYCACHE = new Map();
+  const gen = ++PREPGEN;
   let i = 0;
   const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 30));
-  const step = dl => { while (i < RECORDS.length && dl.timeRemaining() > 1) prep(RECORDS[i++]); if (i < RECORDS.length) idle(step); };
-  idle(step);
-  return RECORDS;
+  const step = dl => { if (gen !== PREPGEN) return; while (i < RECORDS.length && dl.timeRemaining() > 1) prep(RECORDS[i++]); if (i < RECORDS.length) idle(step); };
+  if (RECORDS.length) idle(step);
 }
 fetch("data/search.json").then(r => r.ok ? r.json() : null).then(d => {
   if (!d) return;
-  EXTRA = d; CACHE = { q: null }; OFF = null; REFTEXT = null;
-  // records prepared before the file arrived take the extras now
-  for (const r of RECORDS) if (r.all !== undefined) {
-    r.na = d.alt?.[r.it.id] ? " " + d.alt[r.it.id] + " " : "";
-    r.np = d.pp?.[r.it.id] ? " " + d.pp[r.it.id] + " " : "";
-    addTokens(r, r.np, TUNE.ppw);
-    const qt = (r.it.refs || []).filter(x => x.type === "quran" && d.qt?.[x.key]).map(x => d.qt[x.key]).join(" | ");
-    if (qt) { r.nr += qt + " "; addTokens(r, " " + qt + " ", 3); }
-    r.all = r.nq + (r.nx || "") + r.na + r.nt + r.nr + r.np + r.nb;
-    addTokens(r, r.na, naW(r));
-  }
+  EXTRA = d; QA = null;
+  // records prepared before the file arrived are prepared again from scratch (patching them in place left the token
+  // index in another order and the cited verses in two spellings: 202 of 254 test queries ranked differently)
+  if (PREPPED) reset(); else CACHE = { q: null };
   late();
 }).catch(() => {}).then(() => setTimeout(semantic, 1500));
 /* the index extras or the semantic map arrived after a list was already ranked (a slow network, Astra round 1
@@ -986,7 +990,8 @@ function late() {
   if (!/^#?\/?(muslims|bible)?\/?\?/.test(h.replace(/^#/, "#/").replace("#//", "#/")) || !/[?&]q=/.test(h)) return;
   const wait = 1500 - (Date.now() - LASTT);
   if (wait > 0) return void setTimeout(late, wait + 50);   // typing, or the list was just drawn: a moment later
-  if ((window.scrollY || 0) > 200) return;
+  // the reader has scrolled into the list: rank it again when they are back at its top, not under their eyes
+  if ((window.scrollY || 0) > 200) { if (!late.wait) { late.wait = true; const f = () => { if ((window.scrollY || 0) <= 200) { removeEventListener("scroll", f); late.wait = false; late(); } }; addEventListener("scroll", f, { passive: true }); } return; }
   USED = false;
   const typing = document.activeElement?.tagName === "INPUT";
   window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -1288,6 +1293,7 @@ function score(Q, T, H, V) {
   // (a long spoken question rarely has all its words in one summary), always below the strict ones
   const R = new Float64Array(N);
   let strict = 0;
+  const pairs = TUNE.bg && Q.pairs?.length ? Q.pairs : [];
   for (let i = 0; i < N; i++) {
     const r = RECORDS[i];
     let score = 0;
@@ -1312,7 +1318,7 @@ function score(Q, T, H, V) {
       strict++;
       score += base * cov * cov;
       if (inQ === total) score += 8;
-      if (TUNE.bg && Q.pairs?.length) { const f = r.nq + r.na + r.np; let b = 0; for (let k = 0; k < Q.pairs.length; k += 2) if (f.includes(Q.pairs[k]) || f.includes(Q.pairs[k + 1])) b++; score += TUNE.bg * b; }
+      if (pairs.length) { const f = r.nq + r.na + r.np; let b = 0; for (let k = 0; k < pairs.length; k += 2) if (f.includes(pairs[k]) || f.includes(pairs[k + 1])) b++; score += TUNE.bg * b; }
       if (Q.phrase && (r.nq.includes(Q.phrase) || r.na.includes(Q.phrase))) score += 15;
     }
     if (Q.phrase && Q.s.length >= 8 && r.nr.includes(Q.phrase)) score += 25;   // the words of a cited verse

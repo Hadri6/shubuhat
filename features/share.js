@@ -270,9 +270,9 @@ const CSS = `
   .shx-in { border-radius: var(--r-panel) var(--r-panel) 0 0; border-bottom: 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 92dvh; }
   .shx-fmts { grid-template-columns: repeat(2, 1fr); }
   .shx-fmt:last-child { grid-column: 1 / -1; }
-  .shx-prev pre { font-size: 15px; }
+  .shx-prev pre { font-size: 16px; }
   .shx-fmt { min-height: 52px; }
-  .shx-fmt span { font-size: 13px; }
+  .shx-hd p, .shx-fmt b, .shx-fmt span, .shx-prev .wait { font-size: 16px; }
   .shx-x { width: 44px; height: 44px; }
 }`;
 let styled = false;

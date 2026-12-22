@@ -186,8 +186,9 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
   .lv-grid { grid-template-columns: 1fr; }
   .lv-side { position: static; }
   .lv-row { grid-template-columns: 1fr; padding: 12px; }
-  .lv-acts { grid-column: 1; grid-row: auto; margin-top: 8px; }
-  .lv-acts button { flex: 1; flex-direction: column; justify-content: center; gap: 2px; height: 52px; padding: 0 4px; font-size: 13px; min-width: 0; }
+  .lv-acts { grid-column: 1; grid-row: auto; margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .lv-acts button { flex-direction: column; justify-content: center; gap: 2px; height: 56px; padding: 0 4px; font-size: 16px; min-width: 0; }
+  .lv-meta, .lv-meta span, .lv-count, .lv-side h2, .lv-side li::before { font-size: 16px; }
   .lv-acts .ic { width: 18px; height: 18px; }
   .lv-head h1 { font-size: 22px; }
   .lv-head p, .lv-side .lv-none { font-size: 16px; }

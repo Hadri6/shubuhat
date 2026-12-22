@@ -17,10 +17,7 @@
   /* --- text: 16px for anything read as a paragraph, and for every field --- */
   :root input, :root select, :root textarea, :root .select { font-size: 16px; }
   :root .card p, :root .intro p, :root .prose p, :root .prose li { font-size: 16px; }
-  :root .note, :root .clip-note, :root .hv-sub { font-size: 14px; line-height: 1.6; }
-  :root .chip .n, :root .ev-chips .n, :root .clip .k { font-size: 13px; }
   :root .hv-head p { font-size: 16px; }
-  :root .hv .hv-sub { font-size: 14px; line-height: 1.6; }
 
   /* --- touch targets: 44px tall, never narrower than 44px --- */
   :root .chip, :root .ev-chips a, :root .sc-row a, :root .pp-row a, :root .hv-filters a { min-block-size: 44px; min-inline-size: 44px; }
@@ -43,7 +40,7 @@
   :root .intro h1 { font-size: 20px; }
   :root .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block-start: 12px; }
   :root .figure b { font-size: 18px; }
-  :root .figure span { font-size: 13px; line-height: 1.4; display: block; }
+  :root .figure span { line-height: 1.4; display: block; }
   :root main > .searchbar, :root .ev-find {
     position: sticky; inset-block-start: max(8px, env(safe-area-inset-top)); z-index: 4;
     box-shadow: 0 0 0 8px var(--bg), 0 8px 16px -12px rgba(0, 0, 0, .35);
@@ -63,13 +60,51 @@
     margin-right: calc(-17px - max(16px, env(safe-area-inset-right)));
     padding: 8px max(16px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     background: var(--surface); border-block-start: 1px solid var(--line);
-    display: flex; flex-wrap: nowrap; gap: 8px;
+    display: flex; flex-wrap: nowrap; gap: 6px;
   }
-  :root .doc .actions > * { flex: 0 0 auto; justify-content: center; padding-inline: 12px; white-space: nowrap; }
+  :root .doc .actions > * { flex: 0 0 auto; justify-content: center; padding-inline: 10px; gap: 6px; white-space: nowrap; }
   :root .doc .actions > :first-child { flex: 1 1 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 
   /* the share sheet and the live room carry their own phone rules (features/share.js, features/live.js) */
 
   /* long words (URLs, references) never push the page sideways */
   :root .doc, :root .card, :root .prose { overflow-wrap: anywhere; }
+
+  /* --- type floor: on a phone every piece of text the reader needs is 16px or larger (Astra 2, §4.12).
+     Rank comes from weight and colour instead of size. Each selector is named so headings and verses keep their larger sizes. --- */
+  :root .brand-sub, :root .brand-sub span { font-size: 16px; line-height: 1.45; }
+  :root .tabs a, :root .tabs .ts { font-size: 16px; }
+  :root .figure span, :root .toolbar .count, :root div.more, :root .foot span, :root .foot .meta { font-size: 16px; }
+  :root .chip, :root .chip .n,
+  :root .chips .chip, :root .sc-row .chip, :root .pp-row .chip, :root .hv-filters .chip,
+  :root .sc-row .chip .n, :root .pp-row .chip .n, :root .hv-filters .chip .n { font-size: 16px; }
+  :root .sc-home b, :root .sc-home .t { font-size: 16px; }
+  :root .card .row .tag, :root .card .row .sep { font-size: 16px; }
+  :root .btn, :root .btn span { font-size: 16px; }
+  :root .back { font-size: 16px; }
+
+  /* entry page */
+  :root .kicker, :root .kicker span { font-size: 16px; }
+  :root .doc h2, :root .doc .body h2, :root .clips h2, :root .clips .clips-more { font-size: 16px; }
+  :root .doc cite, :root .doc cite .ev-link, :root .doc cite .ev-n,
+  :root .ref-src, :root .ref-src a, :root .ref-src bdi { font-size: 16px; }
+  :root .doc .note, :root .note, :root .clip-note, :root .note .report, :root .ev-stat { font-size: 16px; line-height: 1.6; }
+  :root .clip .ts, :root .clip .t, :root .clip .k { font-size: 16px; }
+
+  /* videos and harvest */
+  :root .vrow .vt, :root .vrow .k, :root .vrow .n, :root .vrow .meta { font-size: 16px; }
+  :root .hv .hv-sub, :root .hv-sec .hv-chap, :root .hv-bar .meta, :root .hv-sec h4 { font-size: 16px; }
+
+  /* reverse evidence index */
+  :root .ev-sec h2, :root .ev-list h3 span, :root .ev-chips a, :root .ev-chips a .n { font-size: 16px; }
+
+  /* school: drill, progress, today, prep */
+  :root .sc-head .meta, :root .sc-head .meta a, :root .sc-sec, :root .pp-sec, :root .sc-track span, :root .sc-stats span { font-size: 16px; }
+  :root .sc-table th, :root .sc-table td, :root .sc-table td a, :root .sc-table .sc-st { font-size: 16px; }
+  :root .sc-all summary, :root .sc-lessons a, :root .sc-lessons a span { font-size: 16px; }
+
+  /* links that sit inside a line of text still get a 44px tall hit area */
+  :root .doc cite .ev-link, :root .ref-src a, :root .note .report, :root li > a.tag {
+    display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; vertical-align: middle;
+  }
 }

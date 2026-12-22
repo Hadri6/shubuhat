@@ -22,28 +22,29 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | aboutReviewed | template | صُحح حتى الآن {0}. | app.js |
 | aboutTr | template | النص الأصلي لهذا الفهرس عربي. الخلاصات في هذه اللغة ترجمة آلية لم يراجعها بعدُ متحدث أص… | app.js |
 | aboutTrTitle | text | الترجمة | app.js |
-| all | text | كل الأبواب | app.js, search.js, features/evidence.js, features/harvest.js, features/school.js, features/share.js |
+| all | text | كل الأبواب | app.js, search.js, features/ask.js, features/check.js, features/compare.js, features/evidence.js, features/harvest.js, features/quote.js, features/school.js, features/share.js |
 | anyAsker | text | الكل | app.js |
 | anyBook | text | كل الأسفار | app.js |
-| appName | text | شبهات وردود | app.js, features/evidence.js, features/live.js, features/share.js |
+| appName | text | شبهات وردود | app.js, features/ask.js, features/compare.js, features/evidence.js, features/live.js, features/share.js |
 | appSub | text | من حوارات الشيخ زين خير الله | app.js, features/share.js |
 | arabicOriginal | text | الأصل العربي | app.js |
 | asker | text | صاحب الشبهة | app.js, search.js |
+| askerCited | text | ذكرها السائل | app.js |
 | askerM | text | السائل | app.js |
-| at | template | عند {0} | app.js, search.js, features/evidence.js, features/harvest.js, features/prep.js, features/school.js, features/share.js |
+| at | template | عند {0} | app.js, search.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js, features/quote.js, features/school.js, features/share.js |
 | backMuslims | text | أسئلة المسلمين | app.js |
 | backToList | text | شبهات غير المسلمين | app.js |
 | bibleNoTr | text | النص العربي (فاندايك)، إذ لا تتوفر ترجمة حرة لهذا الشاهد بهذه اللغة | app.js |
 | bibleText | template | تناقضات ونصوص مشكلة وأسئلة وجّهها الشيخ لمحاوريه من النصارى، مع رابط الموضع الذي طرح في… | app.js |
 | bibleTitle | text | إشكالات طرحها الشيخ بنفسه على الكتاب المقدس | app.js |
-| book | text | السفر | app.js, search.js, features/evidence.js |
+| book | text | السفر | app.js, search.js, features/check.js, features/compare.js, features/evidence.js |
 | channelOfficial | text | قناة زين خير الله الرسمية | app.js |
 | channelOther | text | قناة زين خير الله | app.js |
 | citedIn | text | ذكره في | app.js |
 | clear | text | مسح | app.js, features/live.js |
 | copied | text | نُسخ الرابط | app.js, features/share.js |
 | docTitle | template | {0} · فهرس حوارات الشيخ زين خير الله | app.js |
-| evidence | text | الأدلة التي ذكرها | app.js, search.js, features/evidence.js, features/harvest.js, features/prep.js, features/school.js, features/share.js |
+| evidence | text | الأدلة التي ذكرها | app.js, search.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js, features/school.js, features/share.js |
 | evidenceHere | text | الأدلة التي ذكرها في هذا الحوار | app.js |
 | evidenceOther | text | أدلة ذكرها في حوارات أخرى عن المسألة نفسها | app.js |
 | figClips | text | إحالة إلى مقطع | app.js |
@@ -58,14 +59,14 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | heroText | text | مع كل شبهة خلاصة ردّه بلغة واضحة، ورابط يفتح الحوار الذي أُخذت منه الخلاصة عند طرح السؤ… | app.js |
 | heroTitle | text | شبهات غير المسلمين التي طُرحت على الشيخ زين خير الله، وكيف ردّ عليها | app.js |
 | hideArabic | text | أخفِ الأصل العربي | app.js |
-| home | text | الرئيسية | app.js, features/school.js |
+| home | text | الرئيسية | app.js, features/ask.js, features/school.js |
 | indexed | text | مفهرس | app.js, search.js, features/harvest.js |
 | issuePoints | text | نقاط الإشكال | app.js |
 | langLabel | text | اللغة | app.js |
 | listSep | text | ،  | app.js |
-| live | text | بث | app.js, features/evidence.js, features/harvest.js, features/live.js, features/share.js |
+| live | text | بث | app.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/live.js, features/share.js |
 | loadError | text | تعذّر تحميل البيانات | app.js |
-| more | text | عرض المزيد | app.js, search.js, features/evidence.js, features/harvest.js, features/prep.js |
+| more | text | عرض المزيد | app.js, search.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js |
 | muslimsText | text | أسئلة طرحها مسلمون على الشيخ في بثوثه: في العقيدة والفقه والقرآن والسنة والأسرة، وكيف ي… | app.js |
 | muslimsTitle | text | أسئلة المسلمين التي أجاب عنها الشيخ زين خير الله | app.js |
 | navLabel | text | الأقسام | app.js |
@@ -81,23 +82,23 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | partialNote | text | الرد في هذا الموضع لم يكتمل في التفريغ، فارجع إلى المقطع | app.js |
 | pending | text | لم يُفهرس بعد | app.js |
 | placesInTpl | template | {0} في {1} | app.js |
-| points | text | نقاط الرد | app.js, search.js, features/school.js |
+| points | text | نقاط الرد | app.js, search.js, features/compare.js, features/school.js |
 | quranRef | template | {0} {1} | app.js |
 | raisedBySheikh | text | طرحه الشيخ | app.js |
 | report | text | الإبلاغ عن خطأ | app.js |
 | reportBody | template | المدخل: {0} الرابط: {1} المعرّف: {2}  ما الخطأ؟ (الخلاصة، التوقيت، الأدلة، الباب، السائ… | app.js |
 | reportTitle | template | خطأ في المدخل {0} | app.js |
-| results | text | نتيجة | app.js, search.js, features/live.js |
+| results | text | نتيجة | app.js, search.js, features/check.js, features/live.js |
 | save | text | حفظ | app.js, features/school.js, features/share.js |
 | saved | text | محفوظة | app.js |
-| search | text | بحث في الشبهات | app.js, search.js, features/evidence.js, features/live.js |
+| search | text | بحث في الشبهات | app.js, search.js, features/ask.js, features/check.js, features/compare.js, features/evidence.js, features/live.js |
 | searchBible | text | بحث في الإشكالات | app.js |
 | searchMuslims | text | بحث في أسئلة المسلمين | app.js |
 | searchVideos | text | بحث في عناوين المقاطع | app.js |
 | sections | text | الأبواب | app.js, search.js |
-| share | text | مشاركة | app.js, search.js, features/live.js, features/share.js |
+| share | text | مشاركة | app.js, search.js, features/ask.js, features/compare.js, features/live.js, features/share.js |
 | sheikhName | text | الشيخ زين خير الله | app.js |
-| short | text | قصير | app.js, search.js, features/harvest.js, features/prep.js, features/share.js |
+| short | text | قصير | app.js, search.js, features/ask.js, features/harvest.js, features/prep.js, features/quote.js, features/share.js |
 | showAll | template | عرض كل المواضع ({0}) | app.js |
 | showArabic | text | اعرض الأصل العربي | app.js |
 | sortAlpha | text | أبجدياً | app.js |
@@ -136,6 +137,136 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | watchHere | text | شاهد هنا | app.js |
 | whereAnswered | text | أين ردّ عليها | app.js |
 | whereRaised | text | أين طرحه | app.js |
+| ans_back | text | الشبهات الجديدة | features/ask.js |
+| ans_empty | text | لم يُنشر جواب هنا بعد. حين ينشر الشيخ جواباً عن سؤال وصله من الموقع تجده في هذه الصفحة | features/ask.js |
+| ans_fail | text | تعذّر جلب الشبهات الجديدة. تأكد من الاتصال ثم أعد المحاولة | features/ask.js |
+| ans_home | text | شبهات جديدة | features/ask.js |
+| ans_intro | text | أسئلة وصلت من زوار الموقع، وأجاب عنها الشيخ زين خير الله واختار نشرها | features/ask.js |
+| ans_load | text | نجلب الشبهات الجديدة | features/ask.js |
+| ans_missing | text | لم نجد هذه الشبهة. ربما أُزيلت من الموقع | features/ask.js |
+| ans_title | text | شبهات جديدة أُجيب عنها على موقعنا | features/ask.js |
+| ans_tool | text | أسئلة أرسلها زوار الموقع وأجاب عنها الشيخ | features/ask.js |
+| ans_write | text | اكتب شبهتك | features/ask.js |
+| ask_answer | text | جواب الشيخ | features/ask.js |
+| ask_answered_on | template | أُجيب عنه في {0} | features/ask.js |
+| ask_arrived | text | وصل سؤالك | features/ask.js |
+| ask_arrived_note | text | حين يكتب الشيخ جوابه تجده في هذه الصفحة | features/ask.js |
+| ask_cancel | text | تراجع | features/ask.js |
+| ask_closed | text | إرسال الأسئلة إلى الشيخ غير متاح الآن. البحث يعمل كالمعتاد | features/ask.js |
+| ask_copied | text | نُسخ الرابط | features/ask.js |
+| ask_copy | text | انسخ الرابط | features/ask.js |
+| ask_count | template | {0} من {1} حرف | features/ask.js |
+| ask_del | text | احذف السؤال | features/ask.js |
+| ask_del_fail | text | تعذّر الحذف. حاول بعد قليل | features/ask.js |
+| ask_del_ok | text | حُذف سؤالك | features/ask.js |
+| ask_del_q | text | يُحذف سؤالك من الموقع ولا يمكن استرجاعه | features/ask.js |
+| ask_del_yes | text | احذفه نهائياً | features/ask.js |
+| ask_e_closed | text | أُغلق استقبال الأسئلة قبل أن يصل سؤالك. نصك باقٍ في مكانه | features/ask.js |
+| ask_e_full | text | وصل عدد كبير من الأسئلة ولا نستقبل المزيد الآن. نصك باقٍ في مكانه، فحاول في يوم آخر | features/ask.js |
+| ask_e_long | template | السؤال أطول من {0} حرف. اختصره ثم أرسله | features/ask.js |
+| ask_e_net | text | تعذّر الإرسال. نصك باقٍ في مكانه، فحاول بعد قليل | features/ask.js |
+| ask_e_offline | text | لا يوجد اتصال بالإنترنت. نصك باقٍ في مكانه، فأرسله حين يعود الاتصال | features/ask.js |
+| ask_e_rate | text | أرسلت أكثر من سؤال في وقت قصير. نصك باقٍ في مكانه، فحاول لاحقاً | features/ask.js |
+| ask_e_short | text | السؤال قصير جداً. اكتب جملة كاملة على الأقل | features/ask.js |
+| ask_e_timeout | text | تأخر الرد ولا نعرف هل وصل سؤالك. نصك باقٍ في مكانه، فانتظر قليلاً ثم أعد الإرسال | features/ask.js |
+| ask_forget | text | أزله من هذا الجهاز | features/ask.js |
+| ask_forget_ok | text | أُزيل من هذا الجهاز | features/ask.js |
+| ask_forget_q | text | يبقى السؤال عند الشيخ، ولن تصل إليه من هنا إلا بالرابط الخاص | features/ask.js |
+| ask_forget_yes | text | أزله | features/ask.js |
+| ask_found | template | وجدنا {0} | features/ask.js |
+| ask_home | text | اكتبها ونبحث لك عن جوابها | features/ask.js |
+| ask_intro | text | اكتب ما يشغلك كما يخطر لك، مسلماً كنت أو غير مسلم. نبحث لك أولاً في أجوبة الشيخ زين خير… | features/ask.js |
+| ask_keep | text | احفظه على هذا الجهاز | features/ask.js |
+| ask_keep_fail | text | المتصفح لا يسمح بالحفظ على هذا الجهاز. انسخ الرابط واحتفظ به | features/ask.js |
+| ask_kept | text | حُفظ على هذا الجهاز | features/ask.js |
+| ask_label | text | ما الذي يشغلك؟ | features/ask.js |
+| ask_link | text | الرابط الخاص بسؤالك | features/ask.js |
+| ask_link_note | text | هذا الرابط هو الطريق الوحيد إلى الجواب من جهاز آخر، فاحفظه ولا تشاركه | features/ask.js |
+| ask_mine | text | أسئلتي | features/ask.js |
+| ask_mine_fail | text | تعذّر جلب السؤال وجوابه الآن. أعد المحاولة بعد قليل | features/ask.js |
+| ask_mine_load | text | نجلب أسئلتك | features/ask.js |
+| ask_n1 | text | لا يرى سؤالك إلا الشيخ ومن يساعده في إدارة الموقع | features/ask.js |
+| ask_n2 | text | لا تكتب اسمك ولا رقمك ولا أي وسيلة للتواصل معك | features/ask.js |
+| ask_n3 | text | قد ينشر الشيخ السؤال وجوابه لاحقاً، دون أي شيء يدل عليك | features/ask.js |
+| ask_n4 | text | يمكنك حذف سؤالك في أي وقت | features/ask.js |
+| ask_new | text | اكتب سؤالاً آخر | features/ask.js |
+| ask_none | text | لم أجد جوابي | features/ask.js |
+| ask_nothing | text | لم نجد في الفهرس ما يشبه سؤالك | features/ask.js |
+| ask_one_load | text | نجلب السؤال | features/ask.js |
+| ask_open | text | إن لم تجد جوابك فيها، فأرسل سؤالك إليه من هذه الصفحة | features/ask.js |
+| ask_ph | text | مثال: قرأت أن القرآن أخذ قصصه من كتب اليهود، ولم أعرف كيف أرد | features/ask.js |
+| ask_pub | text | نُشر بين الشبهات الجديدة | features/ask.js |
+| ask_retry | text | أعد المحاولة | features/ask.js |
+| ask_s1 | text | أشك في إيماني | features/ask.js |
+| ask_s1_q | text | أزمة إيمانية وشكوك\|الوساوس والشكوك العقائدية\|الإيمان بوجود الخالق وكيف نتيقن من وجوده | features/ask.js |
+| ask_s2 | text | وساوس تلازمني | features/ask.js |
+| ask_s2_q | text | أفكار كفرية ووساوس\|الوسواس القهري في الأمور الدينية | features/ask.js |
+| ask_s3 | text | لماذا يوجد الشر | features/ask.js |
+| ask_s3_q | text | رحمة الله وعدله وجود الشر والمعاناة\|عدل الله والمعاناة | features/ask.js |
+| ask_s4 | text | المرأة في الإسلام | features/ask.js |
+| ask_s4_q | text | ظلم المرأة في الإسلام\|حقوق المرأة في الإسلام | features/ask.js |
+| ask_s5 | text | تناقض في القرآن | features/ask.js |
+| ask_s5_q | text | هل في القرآن تناقض | features/ask.js |
+| ask_send | text | أرسل السؤال | features/ask.js |
+| ask_send_h | text | أرسل سؤالك إلى الشيخ | features/ask.js |
+| ask_sending | text | جارٍ الإرسال | features/ask.js |
+| ask_sent_on | template | أُرسل في {0} | features/ask.js |
+| ask_similar | text | هل هذه شبهتك؟ | features/ask.js |
+| ask_st_answered | text | أجاب عنه الشيخ | features/ask.js |
+| ask_st_closed | text | أُغلق دون جواب | features/ask.js |
+| ask_st_gone | text | لم يعد هذا السؤال موجوداً على الموقع | features/ask.js |
+| ask_st_new | text | وصل، ولم يُجب عنه بعد | features/ask.js |
+| ask_start | text | أو اختر موضوعاً | features/ask.js |
+| ask_title | text | شبهة تؤرقني | features/ask.js |
+| ask_tool | text | اكتب ما يشغلك، ونبحث لك عن جوابه في حوارات الشيخ | features/ask.js |
+| ask_topic | text | أجاب عنه الشيخ في هذا الموضوع | features/ask.js |
+| ask_who | text | من يسأل؟ (اختياري) | features/ask.js |
+| ask_who_ | text | أفضّل ألا أذكر | features/ask.js |
+| ask_who_atheist | text | ملحد أو لا ديني | features/ask.js |
+| ask_who_christian | text | مسيحي | features/ask.js |
+| ask_who_jewish | text | يهودي | features/ask.js |
+| ask_who_muslim | text | مسلم | features/ask.js |
+| ask_who_other | text | غير ذلك | features/ask.js |
+| ask_yours | text | سؤالك | features/ask.js |
+| cmp_again | text | أعد المحاولة | features/compare.js |
+| cmp_bible | text | الكتاب المقدس | features/compare.js |
+| cmp_col_1 | text | الدين الأول | features/compare.js |
+| cmp_col_2 | text | الدين الثاني | features/compare.js |
+| cmp_cols | text | اضغط اسم الدين لإخفاء عموده أو إظهاره. يبقى عمودان على الأقل | features/compare.js |
+| cmp_copied | text | نُسخت المقارنة | features/compare.js |
+| cmp_copy | text | نسخ المقارنة | features/compare.js |
+| cmp_doubts | text | شبهات في هذا الموضوع | features/compare.js |
+| cmp_fail | text | تعذّر تحميل النصوص. تأكد من الاتصال ثم أعد المحاولة | features/compare.js |
+| cmp_intro | text | نصوص القرآن والكتاب المقدس في الموضوع الواحد، جنباً إلى جنب. النصوص كما هي دون تعليق، و… | features/compare.js |
+| cmp_kinds | text | أنواع المقارنة | features/compare.js |
+| cmp_larger | text | تكبير النص | features/compare.js |
+| cmp_letter | text | أ | features/compare.js |
+| cmp_loading | text | جارٍ التحميل | features/compare.js |
+| cmp_next | text | التالي | features/compare.js |
+| cmp_pairs | text | نصّان في أمر واحد | features/compare.js |
+| cmp_pairs_note | text | نصوص من الكتاب المقدس في واقعة واحدة. لمفسّري النصارى أجوبة عن بعضها، فاقرأ السياق قبل … | features/compare.js |
+| cmp_prev | text | السابق | features/compare.js |
+| cmp_quiz | text | خمّن المصدر | features/compare.js |
+| cmp_quiz_ask | text | من أين هذا النص؟ | features/compare.js |
+| cmp_quiz_at | template | {0} من {1} | features/compare.js |
+| cmp_quiz_b | text | من الكتاب المقدس | features/compare.js |
+| cmp_quiz_end | text | اعرض النتيجة | features/compare.js |
+| cmp_quiz_missed | text | النصوص التي أخطأت فيها | features/compare.js |
+| cmp_quiz_next | text | النص التالي | features/compare.js |
+| cmp_quiz_q | text | من القرآن | features/compare.js |
+| cmp_quiz_right | template | إجابة صحيحة. النص من {0} | features/compare.js |
+| cmp_quiz_score | template | الإجابات الصحيحة: {0} من {1} | features/compare.js |
+| cmp_quiz_wrong | template | إجابة خاطئة. النص من {0} | features/compare.js |
+| cmp_quran | text | القرآن الكريم | features/compare.js |
+| cmp_read | text | اقرأ السياق | features/compare.js |
+| cmp_share | text | مشاركة | features/compare.js |
+| cmp_smaller | text | تصغير النص | features/compare.js |
+| cmp_subject | text | الموضوع | features/compare.js |
+| cmp_svd | text | ترجمة فاندايك | features/compare.js |
+| cmp_table | text | جدول الأديان | features/compare.js |
+| cmp_title | text | قارن بنفسك | features/compare.js |
+| cmp_tool_desc | text | نصوص القرآن والكتاب المقدس في الموضوع الواحد، ومعها جدول الأديان واختبار قصير في معرفة … | features/compare.js |
+| cmp_topics | text | المواضيع | features/compare.js |
 | ev_all | text | فهرس الأدلة | features/evidence.js |
 | ev_bad_ref | text | اكتب اسم السورة أو السفر ثم الرقم | features/evidence.js |
 | ev_bible | text | الكتاب المقدس · ترجمة فاندايك | features/evidence.js |
@@ -332,10 +463,12 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | sch_noLessons | text | لا دروس في هذا المسار بعد | features/school.js |
 | sch_noReviewsLeft | text | لا مراجعات متبقية اليوم | features/school.js |
 | sch_notFound | text | لم نجد هذا الاعتراض | features/school.js |
+| sch_notObjection | text | هذا سؤال طرحه الشيخ على محاوره، فلا يدخل في التدريب على الاعتراضات | features/school.js |
 | sch_notStarted | text | لم تتدرب بعد. ابدأ من المحاكي وستظهر حالتك هنا. | features/school.js |
 | sch_notesPh | text | اكتب رؤوس جوابك هنا إن أردت. ما تكتبه لا يُحفظ ولا يُرسل. | features/school.js |
 | sch_ofTotal | template | {done} من {total} | features/school.js |
 | sch_oneMinute | text | دقيقة للتفكير | features/school.js |
+| sch_openEntry | text | افتح المدخل | features/school.js |
 | sch_orSection | text | أو باباً محدداً | features/school.js |
 | sch_otherTrack | text | اختر مساراً آخر | features/school.js |
 | sch_perTrack | template | {total} في كل مسار | features/school.js |

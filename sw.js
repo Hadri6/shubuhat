@@ -1,11 +1,14 @@
 // Offline: app shell cache-first; data, scripts and translations stale-while-revalidate (new batches show up on next open).
 // Languages are fetched on demand (i18n/<lang>.json, data/i18n/<lang>/*), so only the reader's language is ever cached.
-const V = "shubuhat-202612220445";
-const SHELL = ["./", "index.html", "styles.css", "mobile.css", "app.js", "search.js", "features/evidence.js", "features/live.js", "features/share.js", "features/school.js", "features/prep.js", "features/harvest.js", "manifest.webmanifest", "img/sheikh.jpg", "img/icon-192.png"];
+const V = "shubuhat-202612220630";
+const SHELL = ["./", "index.html", "styles.css", "mobile.css", "app.js", "search.js", "features/evidence.js", "features/live.js", "features/share.js", "features/school.js", "features/prep.js", "features/harvest.js", "features/quote.js", "features/check.js", "features/compare.js", "features/ask.js", "manifest.webmanifest", "img/sheikh.jpg", "img/icon-192.png"];
 
 // the data the app cannot open without: stored at install, so a second visit works offline even when the first
-// visit downloaded it before this worker took control
-const DATA = ["data/shubuhat.json", "data/videos.json", "i18n/index.json"];
+// visit downloaded it before this worker took control. The search's own files are part of it: without search.json
+// (other phrasings, every verse's plain text) and semantic.json (related words, names in Latin letters) the search
+// still answers offline but finds less (Astra round 2, item 11: 116 results offline against 143 online); evidence.json
+// is the index of cited verses and passages (#/ref)
+const DATA = ["data/shubuhat.json", "data/videos.json", "i18n/index.json", "data/search.json", "data/semantic.json", "data/evidence.json"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll([...SHELL, ...DATA])).then(() => self.skipWaiting())));
 

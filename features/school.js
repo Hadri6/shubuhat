@@ -30,7 +30,7 @@
     sch_practicedSoFar: "تدرّبت حتى الآن على {count}. التقدم محفوظ على هذا الجهاز فقط.",
     sch_localOnly: "التقدم يُحفظ على هذا الجهاز فقط، ولا يُرسل إلى أي مكان.",
     sch_noReviewsLeft: "لا مراجعات متبقية اليوم", sch_allSeen: "أنهيت كل اعتراضات هذا الاختيار في هذه الجلسة",
-    sch_otherTrack: "اختر مساراً آخر", sch_notFound: "لم نجد هذا الاعتراض", sch_backToDrill: "ارجع إلى المحاكي",
+    sch_otherTrack: "اختر مساراً آخر", sch_notFound: "لم نجد هذا الاعتراض", sch_notObjection: "هذا سؤال طرحه الشيخ على محاوره، فلا يدخل في التدريب على الاعتراضات", sch_openEntry: "افتح المدخل", sch_backToDrill: "ارجع إلى المحاكي",
     sch_review: "مراجعة", sch_oneMinute: "دقيقة للتفكير", sch_timeUp: "انتهت الدقيقة",
     sch_notesPh: "اكتب رؤوس جوابك هنا إن أردت. ما تكتبه لا يُحفظ ولا يُرسل.",
     sch_reveal: "اكشف جواب الشيخ", sch_points: "نقاط جواب الشيخ", sch_evidence: "الأدلة التي ذكرها", sch_source: "المصدر",
@@ -102,8 +102,12 @@
 
   // drill pool: objections the guest actually raised (by !== "sheikh") that have the sheikh's points; partial answers are left out.
   // Holds references to SH.DB.items (never copies), rebuilt if the item list is replaced.
+  /* The single drill-eligibility rule (Astra round 2, item 8), used by every path: random pick, direct link
+     #/drill/<id>, due reviews, follow-ups, progress, today's lesson and the home strip. by is read from the data
+     (guest | sheikh | absent); an entry the sheikh posed himself is never an objection to answer. */
+  const drillable = it => !!it && !it.b && it.by !== "sheikh" && !it.partial && (it.p || []).length >= 2 && (it.q || "").length >= 12;
   const POOL = () => {
-    if (POOL.src !== SH.DB.items) { POOL.src = SH.DB.items; POOL.m = SH.DB.items.filter(it => !it.b && it.by !== "sheikh" && !it.partial && (it.p || []).length >= 2 && (it.q || "").length >= 12); }
+    if (POOL.src !== SH.DB.items) { POOL.src = SH.DB.items; POOL.m = SH.DB.items.filter(drillable); }
     return POOL.m;
   };
   const catName = c => SH.CAT[c]?.name || "";
@@ -114,6 +118,7 @@
   /* One attempt per question per day: the state before today's first rating is kept in c.p, and every rating
      given the same day (a changed mind, repeated presses, a reload) is computed again from that state. */
   function rate(it, k) {
+    if (!drillable(it)) return 0;
     const S = st(), day = today(), old = S.cards[it.id];
     const base = old && old.a === day ? old.p : old ? { b: old.b, n: old.n, h: old.h, d: old.d, r: old.r } : { b: 0, n: 0, h: "" };
     const b = k === "e" ? Math.min(5, base.b + 2) : k === "g" ? Math.min(5, base.b + 1) : k === "m" ? Math.max(1, base.b - 1) : 1;
@@ -123,7 +128,7 @@
     return wait;
   }
   const inDays = n => n <= 0 ? t("sch_today") : n === 1 ? t("sch_tomorrow") : t("sch_inDays", { days: cnt(n, "sch_day", true) });
-  const dueIds = () => { const tt = today(), B = SH.BYID(); return Object.entries(st().cards).filter(([id, c]) => c.d <= tt && B[id]).sort((a, b) => a[1].d - b[1].d).map(([id]) => id); };
+  const dueIds = () => { const tt = today(), B = SH.BYID(); return Object.entries(st().cards).filter(([id, c]) => c.d <= tt && drillable(B[id])).sort((a, b) => a[1].d - b[1].d).map(([id]) => id); };
 
   /* ---------- related objections (same section, shared tags) ---------- */
   function related(it, exclude = new Set(), n = 1) {
@@ -259,7 +264,7 @@
     const { esc, num } = SH, S = st(), due = dueIds().length;
     const counts = {}, catsN = {};
     POOL().forEach(it => { const k = trackOf(it); counts[k] = (counts[k] || 0) + 1; catsN[it.c] = (catsN[it.c] || 0) + 1; });
-    const practiced = Object.keys(S.cards).length;
+    const B = SH.BYID(), practiced = Object.keys(S.cards).filter(id => drillable(B[id])).length;
     SH.view.innerHTML = `
     <div class="enter">
       <div class="sc-head"><h1>${t("sch_drillTitle")}</h1><span class="meta"><a href="#/progress">${t("sch_progressTitle")}</a></span></div>
@@ -289,7 +294,12 @@
       return drillItem(it, sc);
     }
     const it = SH.BYID()[parts[0]];
-    if (!it || it.b) { SH.view.innerHTML = `<div class="empty">${t("sch_notFound")} · <a class="tag" href="#/drill">${t("sch_backToDrill")}</a></div>`; return; }
+    if (!drillable(it)) {
+      SH.view.innerHTML = it && (it.b || it.by === "sheikh")
+        ? `<div class="empty">${t("sch_notObjection")} · <a class="tag" href="#/s/${it.id}">${t("sch_openEntry")}</a> · <a class="tag" href="#/drill">${t("sch_backToDrill")}</a></div>`
+        : `<div class="empty">${t("sch_notFound")} · <a class="tag" href="#/drill">${t("sch_backToDrill")}</a></div>`;
+      return;
+    }
     drillItem(it, sc);
   }
 
@@ -367,7 +377,7 @@
   function renderProgress() {
     injectCSS(); stopTimer();
     const { esc, num } = SH, S = st(), B = SH.BYID();
-    const ids = Object.keys(S.cards).filter(id => B[id]);
+    const ids = Object.keys(S.cards).filter(id => drillable(B[id]));
     const due = dueIds();
     const mastered = ids.filter(id => S.cards[id].b >= 4).length;
     const byCat = {}, poolN = {};
@@ -421,7 +431,7 @@
     const key = S.track || "religions";
     const tr = sch.tracks.find(x => x.key === key) || sch.tracks[0];
     const B = SH.BYID();
-    const lessons = tr.lessons.filter(l => B[l[0]] && B[l[0]].by !== "sheikh");
+    const lessons = tr.lessons.filter(l => drillable(B[l[0]]));
     if (!lessons.length) { SH.view.innerHTML = `<div class="empty">${t("sch_noLessons")}</div>`; return; }
     const todayN = lessonOfDay(lessons.length);
     const n = parts[0] && /^\d+$/.test(parts[0]) ? Math.min(lessons.length - 1, Math.max(0, +parts[0] - 1)) : todayN;
@@ -450,7 +460,7 @@
           <div class="actions">
             <button class="btn${S.done[id] ? "" : " primary"}" type="button" id="sc-mark" aria-pressed="${!!S.done[id]}">${t(S.done[id] ? "sch_marked" : "sch_markDone")}</button>
             <a class="btn" href="#/s/${it.id}">${t("sch_fullAnswer")}</a>
-            <a class="btn" href="#/drill/${it.id}">${t("sch_drillIt")}</a>
+            ${drillable(it) ? `<a class="btn" href="#/drill/${it.id}">${t("sch_drillIt")}</a>` : ""}
           </div>
         </div>
       </article>
@@ -488,7 +498,7 @@
     loadSchool().then(sch => {
       if (!anchor.isConnected || SH.view.querySelector(".sc-home")) return;
       const key = trackFor(state.mode), tr = sch.tracks.find(x => x.key === key);
-      const B = SH.BYID(), lessons = (tr?.lessons || []).filter(l => B[l[0]] && B[l[0]].by !== "sheikh");
+      const B = SH.BYID(), lessons = (tr?.lessons || []).filter(l => drillable(B[l[0]]));
       if (!lessons.length) return;
       const it = B[lessons[lessonOfDay(lessons.length)][0]], due = dueIds().length;
       anchor.insertAdjacentHTML("afterend", `<a class="sc-home" href="#/today?t=${key}"><b>${t("sch_homeLabel")}</b><span class="t" dir="auto">${SH.esc(it.q)}</span>${due ? `<span class="d">${t("sch_homeDue", { n: SH.num(due) })}</span>` : ""}</a>`);
@@ -503,5 +513,5 @@
     { href: "#/today", get title() { return t("sch_tool_today"); }, get desc() { return t("sch_tool_todayDesc"); } },
     { href: "#/drill", get title() { return t("sch_tool_drill"); }, get desc() { return t("sch_tool_drillDesc"); } },
   );
-  SH.school = { loadSchool, related, refHTML, refsBlock, srcRefs, goodRef, trackOf, trackName, POOL, t, cnt, ensureForms, timesOf };
+  SH.school = { drillable, dueIds, nextFor, rate, loadSchool, related, refHTML, refsBlock, srcRefs, goodRef, trackOf, trackName, POOL, t, cnt, ensureForms, timesOf };
 })();
