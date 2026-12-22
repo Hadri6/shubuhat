@@ -940,6 +940,41 @@ function addTokens(r, field, lv) {
     e.ids.push(r.i); e.lv.push(lv);
   }
 }
+/* other languages: a common word the translations do not use -> the one they do ("Dreieinigkeit" -> "Dreifaltigkeit").
+   typed forms > forms in the texts; a typed form may carry an ending of up to 3 letters where the language has endings */
+const SYNL = {
+  en: "christ>messiah;mohammed mohammad mohamed>muhammad;koran>quran;aishah ayesha>aisha;headscarf veil burqa>hijab",
+  de: "christus christi>messias;mohammed mohamed>muhammad;dreieinigkeit trinität>dreifaltigkeit;kopftuch schleier hijab burka>hidschab;jihad>dschihad;polygamie vielehe>mehrehe;aisha aicha>aischa;quran>koran",
+  fr: "christ>messie;mahomet mohammed mohamed>muhammad;foulard hijab>voile hijab;djihad>jihad;aisha>aïcha",
+  es: "cristo>mesías;mahoma mohamed>muhammad;hijab velo pañuelo>hiyab velo;jihad>yihad;aicha>aisha",
+  it: "cristo>messia;maometto mohammed>muhammad;velo hijab>velo hijab;aicha>aisha",
+  pt: "cristo>messias;maomé mohammed>muhammad;véu hijab>véu hijab;aicha aixa>aisha;alcorão corão>alcorão",
+  ru: "христос христа иисус>мессия;мухаммед магомет магомед>мухаммад;платок>хиджаб;полигамия>многоженство;айша>аиша;аиша>айша",
+  id: "kristus mesias yesus>masih isa;trinitas>tritunggal;tritunggal>trinitas;jilbab kerudung>hijab;aisha>aisyah",
+  tr: "hristos isa>mesih;muhammet>muhammed;hicap hicab başörtüsü türban>tesettür örtünme;cihad>cihat;cihat>cihad;ayşe>aişe",
+  vi: "messiah christ>mêsia;koran>quran", tl: "kristo cristo>mesiyas;jesus>hesus;mohammed>muhammad;belo>hijab;santisima trinity>trinidad",
+  sw: "kristo mesiya>masihi;kurani korani>quran", ha: "kristi yesu>almasihu;kurani kur'ani alkur'ani>alƙur'ani",
+  zh: "弥赛 默西>麦西;赛亚>西哈;可兰>古兰;圣战>吉哈;面纱 希贾 贾布>头巾"   /* Chinese is searched in pairs of characters */,
+  ko: "그리스도>메시아;코란 쿠란>꾸란;마호메트 모하메드>무함마드;베일>히잡",
+  hi: "ख्रीस्त क्राइस्ट>मसीह;कुरान कुरआन>क़ुरआन;मोहम्मद>मुहम्मद;त्रिमूर्ति त्रित्व ट्रिनिटी>त्रिएक;पर्दा परदा>हिजाब;आयशा>आइशा;आइशा>आयशा",
+  bn: "খ্রিস্ট খ্রীষ্ট যিশু>মসীহ যীশু;কোরআন কোরান>কুরআন;পর্দা>হিজাব;আয়িশা>আয়েশা;আয়েশা>আয়িশা",
+  ta: "மெசியா கிறிஸ்து>மஸீஹ்;குரான்>குர்ஆன்;முகமது முகம்மது>முஹம்மத்;திரியேக>திரித்துவ",
+  ur: "پردہ>حجاب", fa: "روسری>حجاب",
+};
+let SYNT = { lg: "" };
+function synsOf(w) {
+  if (SYNT.lg !== LG) {
+    SYNT = { lg: LG, list: [] };
+    for (const g of (SYNL[LG] || "").split(";").filter(Boolean)) {
+      const [from, to] = g.split(">").map(x => x.split(" ").map(y => normI(y).trim()));
+      for (const f of from) SYNT.list.push([f, to]);
+    }
+  }
+  const out = new Set();
+  // "christians" is not "christ" with an ending: short words only as they are
+  for (const [f, to] of SYNT.list) if (w === f || f.length >= 7 && w.startsWith(f) && w.length - f.length <= 3) for (const t of to) if (t !== w) out.add(t);
+  return [...out];
+}
 const RX = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 let VSTR = "";
 function tokensFor(a) {
@@ -1080,7 +1115,7 @@ function compile(query) {
     // an Arabic word typed while the UI is in another language: Arabic stop words and clitics, no synonyms
     const arc = words.filter(w => !(ARS.test(w) && STOP.has(w)));
     if (arc.length) words = arc;
-    for (const w of [...new Set(words)]) terms.push({ alts: [[ARS.test(w) ? core(w) : w, 1]], w: 1, word: w });
+    for (const w of [...new Set(words)]) terms.push({ alts: [[ARS.test(w) ? core(w) : w, 1], ...synsOf(w).map(a => [ARS.test(a) ? core(a) : a, 0.85])], w: 1, word: w });
     QC = { q: query, lg: LG, s, ref, terms, phrase: s.includes(" ") ? " " + s + " " : "" };
     if (ref) QC.textTerms = terms.filter(t => !/^\d/.test(t.word) && !SURAH_BY.has(t.word) && !bookOf(t.word));
     return QC;
@@ -1260,6 +1295,8 @@ function run(query) {
   let out = score(Q, T, H, V);
   if (SEM && out.strict < TUNE.few && Q.terms.some(t => t.word)) { T = Q.terms.map(t => idf(term(t, true))); out = score(Q, T, H, V); }
   prior(out.S, T);
+  // a reader of another language sees the translated entries first, those still in Arabic after them
+  if (!isAr() && (!ARS.test(query) || LG === "ur" || LG === "fa")) for (let i = 0; i < N; i++) if (RECORDS[i].it._orig) out.S[i] *= 0.2;
   return CACHE = { q: query, S: out.S };
 }
 /* a reference query also finds entries that quote the text or name it without a linked reference: the words of the
@@ -1400,7 +1437,7 @@ function highlight(text, query) {
   const alts = new Set();
   if (!isAr()) {   // the words as word starts, accents and case ignored; Chinese: the typed run itself, then its pairs
     for (const run of norm(query).match(HAN) || []) alts.add(run);
-    for (const t of Q.terms) { const w = ARS.test(t.word) ? t.alts[0][0] : t.word; if (w.length > 1 || /[㐀-鿿]/.test(w)) alts.add(w); }
+    for (const t of Q.terms) { const w = ARS.test(t.word) ? t.alts[0][0] : t.word; if (w.length > 1 || /[㐀-鿿]/.test(w)) alts.add(w); for (const [a] of t.alts.slice(1)) alts.add(a); }
     if (!alts.size) return s;
     // Arabic words keep the Arabic letter classes and may follow a clitic; others start a word (Chinese: anywhere)
     const lead = isZh() ? "" : "(?<![\\p{L}\\p{M}])";
