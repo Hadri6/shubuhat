@@ -10,6 +10,7 @@ const defaults = o => { const cur = SH._S || SH.strings({}); if (cur && typeof c
 defaults({
   chk_title: "كاشف الاقتباس",
   chk_intro: "الصق آية أو عدداً أو تعليقاً كاملاً، فترى النص الصحيح وما قبله وما بعده، والشبهات التي ورد فيها",
+  chk_lang_note: "الكاشف يقارن بالنص العربي وحده. إن لم يكن معك النص العربي فاكتب المرجع، مثل النساء ١٥٧ أو يوحنا ١٠:٣٠",
   chk_label: "النص أو المرجع",
   chk_ph: "مثال: لا تقربوا الصلاة، أو النساء ١٥٧، أو يوحنا ١٠:٣٠",
   chk_go: "اكشف",
@@ -148,7 +149,7 @@ SH.routes.check = {
     const key = (p[0] === "q" && p.length === 3) || (p[0] === "b" && p.length === 4) ? p.join("/") : null;
     if (params && params.get && params.get("t")) typed = params.get("t");
     v.innerHTML = `<div class="chk enter"><h1>${esc(T("chk_title"))}</h1>
-      ${key ? `<p class="chk-row"><a class="btn" href="#/check">${esc(T("chk_new"))}</a></p>` : `<p class="sub">${esc(T("chk_intro"))}</p>
+      ${key ? `<p class="chk-row"><a class="btn" href="#/check">${esc(T("chk_new"))}</a></p>` : `<p class="sub">${esc(T("chk_intro"))}</p>${SH.lang === "ar" ? "" : `<p class="sub">${esc(T("chk_lang_note"))}</p>`}
       <form><label for="chk-in">${esc(T("chk_label"))}</label>
         <textarea id="chk-in" dir="auto" maxlength="4000" placeholder="${esc(T("chk_ph"))}">${esc(typed)}</textarea>
         <div class="chk-row"><button class="btn primary" type="submit">${esc(T("chk_go"))}</button><button class="btn" type="reset">${esc(T("chk_clear"))}</button></div>

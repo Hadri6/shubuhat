@@ -39,6 +39,8 @@ for (let c = 0xFF01; c <= 0xFF65; c++) MAP[c] = 32;
 for (let d = 0; d < 10; d++) { MAP[0xFF10 + d] = 48 + d; MAP[0x966 + d] = 48 + d; MAP[0x9E6 + d] = 48 + d; }
 for (let c = 0; c < 26; c++) { MAP[0xFF21 + c] = 97 + c; MAP[0xFF41 + c] = 97 + c; }
 MAP[0xFF1A] = 58; MAP[0x964] = 32; MAP[0x965] = 32;
+// letters without a decomposition: ı đ, Hausa ɓ ɗ ƙ ƴ; typed without the mark they still match
+MAP[0x131] = 105; MAP[0x111] = 100; MAP[0x253] = 98; MAP[0x257] = 100; MAP[0x199] = 107; MAP[0x1B4] = 121;
 const TD = typeof TextDecoder !== "undefined" ? new TextDecoder("utf-16le") : null;
 let BUF = new Uint16Array(4096);
 const isDig = c => c >= 48 && c <= 57;
@@ -52,7 +54,7 @@ const ARS = /[\u0621-\u064A]/;
 const arw = a => LG === "ar" || ARS.test(a);
 function norm(s) {
   s = s == null ? "" : String(s);
-  if (LG !== "ar") s = s.normalize("NFD").toLowerCase();
+  if (LG !== "ar") s = s.normalize("NFD").toLowerCase().replace(/ß/g, "ss");
   if (s.length + 1 > BUF.length) BUF = new Uint16Array(s.length * 2 + 16);
   let n = 0, sp = true;
   for (let i = 0; i < s.length; i++) {
@@ -90,6 +92,16 @@ const STOPL = {
   ru: "и в во не что как а но на с со по к у из за от о об для ли же бы это то он она они мы вы я почему зачем кто где",
   hi: "का की के है हैं में से को और या क्या क्यों कैसे यह वह एक पर भी तो ही नहीं",
   bn: "এর এবং বা কি কী কেন কিভাবে এই সেই একটি হয় না থেকে জন্য",
+  tr: "ve bir bu şu o ne neden niçin niye nasıl mi mı mu mü ile için de da ki gibi daha çok en var yok değil ama veya kim nedir",
+  fa: "و در به از که این آن با را است هست بود برای چرا چه چگونه آیا یا هم تا بر یک ما شما او نیست می ها های",
+  sw: "na ya wa za la kwa ni katika kama au je nini kwa nini vipi huyu hii hiyo hayo yake wake si cha vya hakuna",
+  ha: "da na ta a ne ce ba su ya sun shi ita me mene yaya don saboda ko wannan wani kuma amma cikin",
+  de: "der die das den dem des ein eine einer eines einem einen und oder ist sind war waren in im an am auf zu zum zur von vom mit für warum wie was wer wo nicht kein keine es er sie wir ihr ich man als auch sich dass wenn hat haben",
+  tl: "ang ng sa mga na ay at o si ni kay ba bakit paano ano sino ito iyan iyon hindi may para kung nang",
+  ta: "ஒரு இந்த அந்த என்ன ஏன் எப்படி என்று மற்றும் அல்லது அது இது ஆகும் உள்ள",
+  vi: "là và của có không trong cho với một các những này đó tại sao vì gì như thế nào hay hoặc thì mà được ở về",
+  it: "il lo la i gli le un uno una di del della dei delle e o è sono in nel nella a al alla per con che perché come cosa chi non si su da dal",
+  ko: "왜 어떻게 무엇 무엇을 그 이 저 및 또는 그리고 것 수 등 있는 하는",
   ur: "کا کی کے ہے ہیں میں سے کو اور یا کیا کیوں کیسے یہ وہ ایک پر بھی تو ہی نہیں",
 };
 const STOPS = {};
@@ -722,6 +734,10 @@ function bookOf(nameNorm) {
 
 /* parse a whole query or a data ref label. Returns {kind:"b", book, c, v1, v2, rest} | {kind:"q", s, a, a2, rest} | null.
    rest = the normalised words that were not part of the reference */
+// "Quran" / "Surah" as people write them before "4:157", in every language of the site
+const QWORDS = "القرآن|قرآن|سورة|القرآن الكريم|سورۃ|سوره|قرآن مجید|Quran|Qur'an|Koran|Holy Quran|The Quran|Surah|Sura|Coran|Le Coran|Sourate|Corán|El Corán|Sura|Alcorão|Corão|Surata|Kuran|Kur'an|Kuran-ı Kerim|Sure|Al-Quran|Alquran|Al-Qur'an|QS|Q|Kurani|Qurani|Qur'ani|Alkur'ani|Alƙur'ani|Alqur'ani|Ang Quran|Kinh Quran|Kinh Qur'an|Kinh Koran|Corano|Il Corano|Коран|Сура|古兰经|古蘭經|可兰经|कुरान|क़ुरआन|क़ुरान|कुरआन|सूरा|सूरह|কুরআন|কোরআন|আল কুরআন|সূরা|সুরা|குர்ஆன்|திருக்குர்ஆன்|சூரா|꾸란|코란|꾸르안|수라".split("|");
+let QSET = {};
+const quranWord = w => (QSET[LG] ||= new Set(QWORDS.map(norm))).has(w);
 function parseRef(text) {
   const s = norm(text).replace(/([㐀-鿿])(?=\d)|(\d)(?=[㐀-鿿])/g, "$1$2 ");
   if (!s) return null;
@@ -737,7 +753,7 @@ function parseRef(text) {
     if (bk) return { kind: "b", book: bk, c, v1, v2, rest: before.split(" ").slice(0, -4).join(" ") };
     const sn = surahOf(name);
     if (sn) return qref(sn.n, v1, v2, "");
-    if (!before && c >= 1 && c <= 114 && !after) return qref(c, v1, v2, "");   // "4:157"
+    if ((!before || quranWord(before)) && c >= 1 && c <= 114 && !after) return qref(c, v1, v2, "");   // "4:157", "Quran 4:157"
     return null;
   }
   // Quran "النساء 157" / "سورة لقمان 14" / "لقمان ١٤ ١٥"; Bible "رومية 13 7" (chapter and verse without a colon),
@@ -1022,6 +1038,9 @@ const SUFFIX = [["تها", "ه"], ["تهم", "ه"], ["ته", "ه"], ["تي", "ه
 const ENDINGS = {
   en: /(?:ies|es|s|'s)$/, fr: /(?:es|s|x)$/, es: /(?:es|s)$/, pt: /(?:ões|es|s)$/, id: /(?:nya|kan|an|lah)$/,
   ru: /(?:ами|ями|ого|его|ому|ему|ах|ях|ов|ев|ей|ой|ом|ем|ам|ям|ую|юю|ая|яя|ые|ие|ый|ий|а|я|ы|и|у|ю|е|о)$/,
+  de: /(?:innen|en|er|es|em|e|n|s)$/, it: /[aeio]$/, tr: /(?:lar|ler)?(?:in|un|i|u|a|e|da|de|dan|den|yi|ya|ye)?$/,
+  fa: /(?:هاي|ها|ان|ي)$/, ha: /(?:n|r|s)$/,
+  ko: new RegExp("(?:에서|에게|으로|은|는|이|가|을|를|의|에|와|과|도|로)$".normalize("NFD")),   // particles
 };
 function fallbacks(w) {
   if (!arw(w)) {   // the word without a plural or case ending, matched as a word start ("prophets" -> "prophet")

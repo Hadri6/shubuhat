@@ -22,7 +22,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | aboutReviewed | template | صُحح حتى الآن {0}. | app.js |
 | aboutTr | template | النص الأصلي لهذا الفهرس عربي. الخلاصات في هذه اللغة ترجمة آلية لم يراجعها بعدُ متحدث أص… | app.js |
 | aboutTrTitle | text | الترجمة | app.js |
-| all | text | كل الأبواب | app.js, search.js, features/ask.js, features/check.js, features/compare.js, features/evidence.js, features/harvest.js, features/quote.js, features/school.js, features/share.js |
+| all | text | كل الأبواب | app.js, search.js, features/quote.js, features/ask.js, features/check.js, features/compare.js, features/evidence.js, features/harvest.js, features/school.js, features/share.js |
 | anyAsker | text | الكل | app.js |
 | anyBook | text | كل الأسفار | app.js |
 | appName | text | شبهات وردود | app.js, features/ask.js, features/compare.js, features/evidence.js, features/live.js, features/share.js |
@@ -31,7 +31,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | asker | text | صاحب الشبهة | app.js, search.js |
 | askerCited | text | ذكرها السائل | app.js |
 | askerM | text | السائل | app.js |
-| at | template | عند {0} | app.js, search.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js, features/quote.js, features/school.js, features/share.js |
+| at | template | عند {0} | app.js, search.js, features/quote.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js, features/school.js, features/share.js |
 | backMuslims | text | أسئلة المسلمين | app.js |
 | backToList | text | شبهات غير المسلمين | app.js |
 | bibleNoTr | text | النص العربي (فاندايك)، إذ لا تتوفر ترجمة حرة لهذا الشاهد بهذه اللغة | app.js |
@@ -100,7 +100,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | sections | text | الأبواب | app.js, search.js |
 | share | text | مشاركة | app.js, search.js, features/ask.js, features/compare.js, features/live.js, features/share.js |
 | sheikhName | text | الشيخ زين خير الله | app.js |
-| short | text | قصير | app.js, search.js, features/ask.js, features/harvest.js, features/prep.js, features/quote.js, features/share.js |
+| short | text | قصير | app.js, search.js, features/quote.js, features/ask.js, features/harvest.js, features/prep.js, features/share.js |
 | showAll | template | عرض كل المواضع ({0}) | app.js |
 | showArabic | text | اعرض الأصل العربي | app.js |
 | sortAlpha | text | أبجدياً | app.js |
@@ -232,6 +232,44 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | ask_who_muslim | text | مسلم | features/ask.js |
 | ask_who_other | text | غير ذلك | features/ask.js |
 | ask_yours | text | سؤالك | features/ask.js |
+| chk_after | text | ما بعده | features/check.js |
+| chk_all_doubts | text | كل الشبهات والمقاطع | features/check.js |
+| chk_also_b | text | ابحث في الكتاب المقدس أيضاً | features/check.js |
+| chk_before | text | ما قبله | features/check.js |
+| chk_bible | text | الكتاب المقدس · ترجمة فاندايك | features/check.js |
+| chk_clear | text | مسح | features/check.js |
+| chk_context | text | السياق | features/check.js |
+| chk_copied | text | نُسخ النص | features/check.js |
+| chk_copy | text | نسخ النص الصحيح | features/check.js |
+| chk_diff | text | في اللفظ اختلاف عن النص | features/check.js |
+| chk_doubts | text | شبهات ورد فيها هذا النص | features/check.js |
+| chk_fail | text | تعذّر تحميل النصوص. تأكد من الاتصال ثم أعد المحاولة | features/check.js |
+| chk_go | text | اكشف | features/check.js |
+| chk_intro | text | الصق آية أو عدداً أو تعليقاً كاملاً، فترى النص الصحيح وما قبله وما بعده، والشبهات التي … | features/check.js |
+| chk_label | text | النص أو المرجع | features/check.js |
+| chk_lang_note | text | الكاشف يقارن بالنص العربي وحده. إن لم يكن معك النص العربي فاكتب المرجع، مثل النساء ١٥٧ … | features/check.js |
+| chk_loading_b | text | نبحث في الكتاب المقدس | features/check.js |
+| chk_loading_q | text | نبحث في القرآن الكريم | features/check.js |
+| chk_more_after | text | اعرض ما بعده | features/check.js |
+| chk_more_before | text | اعرض ما قبله | features/check.js |
+| chk_new | text | كشف نص آخر | features/check.js |
+| chk_no_verse | text | لا يوجد نص بهذا الرقم | features/check.js |
+| chk_none | text | لم نجد هذا النص في القرآن الكريم ولا في ترجمة فاندايك | features/check.js |
+| chk_none_note | text | قد يكون حديثاً أو كلاماً منقولاً بالمعنى، أو نصاً من ترجمة أخرى للكتاب المقدس. جرّب كلم… | features/check.js |
+| chk_nothing | text | غير موجود | features/check.js |
+| chk_ok | text | مطابق للنص كاملاً | features/check.js |
+| chk_ok_multi | text | مطابق للنص | features/check.js |
+| chk_part | text | اللفظ صحيح، وهو جزء من نص أطول | features/check.js |
+| chk_part_note | text | الكلمات المظللة لم يذكرها الاقتباس | features/check.js |
+| chk_ph | text | مثال: لا تقربوا الصلاة، أو النساء ١٥٧، أو يوحنا ١٠:٣٠ | features/check.js |
+| chk_quran | text | القرآن الكريم | features/check.js |
+| chk_read | text | اقرأ السياق | features/check.js |
+| chk_ref_wrong | template | المرجع المكتوب ({0}) غير موضع هذا النص | features/check.js |
+| chk_same | text | بهذا اللفظ أيضاً في | features/check.js |
+| chk_title | text | كاشف الاقتباس | features/check.js |
+| chk_true | text | في النص | features/check.js |
+| chk_try | text | جرّب | features/check.js |
+| chk_wrote | text | في الاقتباس | features/check.js |
 | cmp_again | text | أعد المحاولة | features/compare.js |
 | cmp_bible | text | الكتاب المقدس | features/compare.js |
 | cmp_col_1 | text | الدين الأول | features/compare.js |
@@ -612,5 +650,163 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | live_examples | list | ["يوحنا 17", "أبي أعظم مني", "زواج عائشة", "تحريف الإنجيل", "الناسخ والمنسوخ"] | features/live.js |
 | srch_books | object | {"gn": "التكوين", "ex": "الخروج", "lv": "اللاويين", "nm": "العدد", "dt": "التثنية", "js… | search.js |
 | srch_surahs | list | ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال",… | app.js, search.js |
+| prep_tag:القرآن | text | القرآن | features/prep.js |
+| prep_tag:تفسير القرآن | text | تفسير القرآن | features/prep.js |
+| prep_tag:الشيعة | text | الشيعة | features/prep.js |
+| prep_tag:الصلاة | text | الصلاة | features/prep.js |
+| prep_tag:الكتاب المقدس | text | الكتاب المقدس | features/prep.js |
+| prep_tag:صفات الله | text | صفات الله | features/prep.js |
+| prep_tag:التوبة | text | التوبة | features/prep.js |
+| prep_tag:السنة | text | السنة | features/prep.js |
+| prep_tag:ألوهية المسيح | text | ألوهية المسيح | features/prep.js |
+| prep_tag:الحجاب | text | الحجاب | features/prep.js |
+| prep_tag:التحريف | text | التحريف | features/prep.js |
+| prep_tag:الزواج | text | الزواج | features/prep.js |
+| prep_tag:التوحيد | text | التوحيد | features/prep.js |
+| prep_tag:الصلب | text | الصلب | features/prep.js |
+| prep_tag:الجنة | text | الجنة | features/prep.js |
+| prep_tag:العقيدة | text | العقيدة | features/prep.js |
+| prep_tag:الثالوث | text | الثالوث | features/prep.js |
+| prep_tag:الطلاق | text | الطلاق | features/prep.js |
+| prep_tag:العهد القديم | text | العهد القديم | features/prep.js |
+| prep_tag:الابتلاء | text | الابتلاء | features/prep.js |
+| prep_tag:الصحابة | text | الصحابة | features/prep.js |
+| prep_tag:الأخلاق | text | الأخلاق | features/prep.js |
+| prep_tag:بر الوالدين | text | بر الوالدين | features/prep.js |
+| prep_tag:الأنبياء | text | الأنبياء | features/prep.js |
+| prep_tag:المسيح | text | المسيح | features/prep.js |
+| prep_tag:صحيح البخاري | text | صحيح البخاري | features/prep.js |
+| prep_tag:التكفير | text | التكفير | features/prep.js |
+| prep_tag:السيرة النبوية | text | السيرة النبوية | features/prep.js |
+| prep_tag:أهل الكتاب | text | أهل الكتاب | features/prep.js |
+| prep_tag:الإلحاد | text | الإلحاد | features/prep.js |
+| prep_tag:الجهاد | text | الجهاد | features/prep.js |
+| prep_tag:حديث | text | حديث | features/prep.js |
+| prep_tag:الإعجاز العلمي | text | الإعجاز العلمي | features/prep.js |
+| prep_tag:الإسلام | text | الإسلام | features/prep.js |
+| prep_tag:الشرك | text | الشرك | features/prep.js |
+| prep_tag:الردة | text | الردة | features/prep.js |
+| cmpk:god | text | الله وصفاته | features/compare.js |
+| cmpt:one | text | وحدانية الله | features/compare.js |
+| cmpt:rest | text | هل تعب الله بعد الخلق؟ | features/compare.js |
+| cmpt:regret | text | العلم والندم | features/compare.js |
+| cmpt:sleep | text | النوم واليقظة | features/compare.js |
+| cmpt:seen | text | هل يُرى الله في الدنيا؟ | features/compare.js |
+| cmpk:messiah | text | المسيح | features/compare.js |
+| cmpt:birth | text | ميلاده من العذراء | features/compare.js |
+| cmpt:who | text | ماذا قال عن نفسه؟ | features/compare.js |
+| cmpt:divinity | text | ألوهيته | features/compare.js |
+| cmpt:miracles | text | معجزاته | features/compare.js |
+| cmpt:cross | text | الصلب | features/compare.js |
+| cmpt:mother | text | كلامه مع أمه | features/compare.js |
+| cmpt:after | text | من يأتي بعده | features/compare.js |
+| cmpk:sin | text | الخطيئة والنجاة | features/compare.js |
+| cmpt:adam | text | خطيئة آدم | features/compare.js |
+| cmpt:burden | text | هل يحمل أحد ذنب غيره؟ | features/compare.js |
+| cmpt:ransom | text | المغفرة والدم | features/compare.js |
+| cmpt:works | text | الإيمان والعمل | features/compare.js |
+| cmpk:prophets | text | الأنبياء | features/compare.js |
+| cmpt:noah | text | نوح | features/compare.js |
+| cmpt:abraham | text | إبراهيم | features/compare.js |
+| cmpt:lot | text | لوط | features/compare.js |
+| cmpt:jacob | text | يعقوب | features/compare.js |
+| cmpt:moses | text | موسى | features/compare.js |
+| cmpt:aaron | text | هارون والعجل | features/compare.js |
+| cmpt:david | text | داود | features/compare.js |
+| cmpt:solomon | text | سليمان | features/compare.js |
+| cmpt:job | text | أيوب | features/compare.js |
+| cmpt:mary | text | مريم | features/compare.js |
+| cmpk:women | text | المرأة والأسرة | features/compare.js |
+| cmpt:eve | text | من أكل من الشجرة؟ | features/compare.js |
+| cmpt:speech | text | صوت المرأة | features/compare.js |
+| cmpt:lead | text | القوامة والطاعة | features/compare.js |
+| cmpt:menses | text | الحيض | features/compare.js |
+| cmpt:newborn | text | ولادة الأنثى | features/compare.js |
+| cmpt:veil | text | غطاء الرأس | features/compare.js |
+| cmpt:inherit | text | الميراث | features/compare.js |
+| cmpt:divorce | text | الطلاق | features/compare.js |
+| cmpt:wives | text | تعدد الزوجات | features/compare.js |
+| cmpk:law | text | الأحكام والمعاملات | features/compare.js |
+| cmpt:war | text | القتال | features/compare.js |
+| cmpt:captives | text | الأسرى | features/compare.js |
+| cmpt:slaves | text | الرق والعتق | features/compare.js |
+| cmpt:compulsion | text | ترك الدين | features/compare.js |
+| cmpt:talion | text | القصاص والعفو | features/compare.js |
+| cmpt:life | text | حرمة النفس | features/compare.js |
+| cmpt:wine | text | الخمر | features/compare.js |
+| cmpt:pork | text | لحم الخنزير | features/compare.js |
+| cmpt:usury | text | الربا | features/compare.js |
+| cmpt:fast | text | الصيام | features/compare.js |
+| cmpt:parents | text | الوالدان | features/compare.js |
+| cmpk:text | text | حفظ النص والخلق | features/compare.js |
+| cmpt:keep | text | من يحفظ الكتاب؟ | features/compare.js |
+| cmpt:author | text | كيف يعرّف الكتاب بنفسه؟ | features/compare.js |
+| cmpt:creation | text | أيام الخلق | features/compare.js |
+| cmpt:embryo | text | تكوين الجنين | features/compare.js |
+| cmpp:judas | text | كيف مات يهوذا؟ | features/compare.js |
+| cmpp:census | text | من دفع داود إلى الإحصاء؟ | features/compare.js |
+| cmpp:ahaziah | text | كم كان عمر أخزيا حين ملك؟ | features/compare.js |
+| cmpp:jehoiachin | text | كم كان عمر يهوياكين حين ملك؟ | features/compare.js |
+| cmpp:stalls | text | كم مذوداً كان لسليمان؟ | features/compare.js |
+| cmpp:goliath | text | من قتل جليات؟ | features/compare.js |
+| cmpp:joseph | text | من والد يوسف النجار؟ | features/compare.js |
+| cmpp:carry | text | من حمل الصليب؟ | features/compare.js |
+| cmpp:last | text | آخر ما قاله المسيح على الصليب | features/compare.js |
+| cmpp:face | text | هل رأى موسى وجه الرب؟ | features/compare.js |
+| cmpp:voice | text | هل سمع رفاق بولس الصوت؟ | features/compare.js |
+| cmpc:0 | text | الإسلام | features/compare.js |
+| cmpc:1 | text | المسيحية | features/compare.js |
+| cmpc:2 | text | اليهودية | features/compare.js |
+| cmpc:3 | text | الإلحاد | features/compare.js |
+| cmpr:0:0 | text | الإله | features/compare.js |
+| cmpr:0:1 | text | واحد أحد، لا شريك له ولا ولد | features/compare.js |
+| cmpr:0:2 | text | واحد في ثلاثة أقانيم: الآب والابن والروح القدس | features/compare.js |
+| cmpr:0:3 | text | واحد لا يتجسد، إله بني إسرائيل وخالق العالم | features/compare.js |
+| cmpr:0:4 | text | لا إله | features/compare.js |
+| cmpr:1:0 | text | الكتاب | features/compare.js |
+| cmpr:1:1 | text | القرآن، ومعه السنة، والإيمان بأصل التوراة والإنجيل | features/compare.js |
+| cmpr:1:2 | text | العهد القديم والعهد الجديد | features/compare.js |
+| cmpr:1:3 | text | التناخ، ومعه التلمود | features/compare.js |
+| cmpr:1:4 | text | لا كتاب موحى به | features/compare.js |
+| cmpr:2:0 | text | المسيح عيسى | features/compare.js |
+| cmpr:2:1 | text | نبي ورسول، وُلد من عذراء، ولم يُصلب | features/compare.js |
+| cmpr:2:2 | text | ابن الله المتجسد، صُلب وقام | features/compare.js |
+| cmpr:2:3 | text | ليس المسيح المنتظر | features/compare.js |
+| cmpr:2:4 | text | شخصية تاريخية عند أكثرهم | features/compare.js |
+| cmpr:3:0 | text | محمد ﷺ | features/compare.js |
+| cmpr:3:1 | text | خاتم الأنبياء والمرسلين | features/compare.js |
+| cmpr:3:2 | text | لا يُعد نبياً | features/compare.js |
+| cmpr:3:3 | text | لا يُعد نبياً | features/compare.js |
+| cmpr:3:4 | text | شخصية تاريخية، بلا وحي | features/compare.js |
+| cmpr:4:0 | text | آدم والخطيئة | features/compare.js |
+| cmpr:4:1 | text | أخطأ وتاب فتاب الله عليه، ولا يرث أحد ذنبه | features/compare.js |
+| cmpr:4:2 | text | ورث البشر أثر الخطيئة، وتفصيلها يختلف بين الكنائس | features/compare.js |
+| cmpr:4:3 | text | لا خطيئة موروثة، وفي الإنسان ميل إلى الخير وميل إلى الشر | features/compare.js |
+| cmpr:4:4 | text | لا معنى للخطيئة الدينية | features/compare.js |
+| cmpr:5:0 | text | طريق النجاة | features/compare.js |
+| cmpr:5:1 | text | الإيمان والعمل الصالح ورحمة الله | features/compare.js |
+| cmpr:5:2 | text | الإيمان بالمسيح وفدائه، وللعمل موضع يختلف بين الكنائس | features/compare.js |
+| cmpr:5:3 | text | العمل بالوصايا والتوبة | features/compare.js |
+| cmpr:5:4 | text | لا حساب بعد الموت | features/compare.js |
+| cmpr:6:0 | text | التوبة | features/compare.js |
+| cmpr:6:1 | text | بين العبد وربه مباشرة | features/compare.js |
+| cmpr:6:2 | text | إلى الله، وعند الكاثوليك والأرثوذكس اعتراف أمام الكاهن | features/compare.js |
+| cmpr:6:3 | text | إلى الله، ويوم الغفران موسم لها | features/compare.js |
+| cmpr:6:4 | text | مراجعة أخلاقية بلا إله | features/compare.js |
+| cmpr:7:0 | text | بعد الموت | features/compare.js |
+| cmpr:7:1 | text | بعث وحساب وجنة ونار | features/compare.js |
+| cmpr:7:2 | text | قيامة ودينونة وملكوت وجحيم | features/compare.js |
+| cmpr:7:3 | text | قيامة وعالم آتٍ، وفي تفصيله أقوال | features/compare.js |
+| cmpr:7:4 | text | فناء الشخص | features/compare.js |
+| cmpr:8:0 | text | أساس الأخلاق | features/compare.js |
+| cmpr:8:1 | text | الوحي والفطرة والعقل | features/compare.js |
+| cmpr:8:2 | text | الكتاب والضمير، وتقليد الكنيسة عند كثير منهم | features/compare.js |
+| cmpr:8:3 | text | الوصايا وتفسير الحاخامات | features/compare.js |
+| cmpr:8:4 | text | العقل أو المجتمع أو المنفعة، على اختلاف بينهم | features/compare.js |
+| cmpr:9:0 | text | دخول الدين | features/compare.js |
+| cmpr:9:1 | text | الشهادتان | features/compare.js |
+| cmpr:9:2 | text | الإيمان والمعمودية | features/compare.js |
+| cmpr:9:3 | text | الولادة لأم يهودية أو التهوّد | features/compare.js |
+| cmpr:9:4 | text | لا دخول، بل رأي | features/compare.js |
 
 Also in ar.json: `cats` (20 category names, key → name), `askers` (16 asker labels, Arabic label → name), `books` (56 Bible book names, Arabic name → name).

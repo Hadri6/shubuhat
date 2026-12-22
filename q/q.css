@@ -1,6 +1,6 @@
 :root{--bg:#f6f3ec;--surface:#fbfaf6;--surface-2:#efebe1;--line:rgba(43,38,28,.10);--line-strong:rgba(43,38,28,.18);--text:#2b261c;--text-2:#5d5546;--muted:#8a8172;--accent:#1d5a47;--accent-ink:#174a3a;--accent-soft:rgba(29,90,71,.09);--on-accent:#f6f3ec;--quran-paper:#f3ecdc;--r-ctrl:8px;--r-card:12px;--r-panel:16px;--ui:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;--read:"Amiri","Noto Naskh Arabic",serif;--quran:"Amiri Quran","Amiri",serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#161614;--surface:#1d1d1a;--surface-2:#252521;--line:rgba(240,234,220,.08);--line-strong:rgba(240,234,220,.16);--text:#ece6d8;--text-2:#b9b1a1;--muted:#888072;--accent:#7fbfa6;--accent-ink:#8fcdb4;--accent-soft:rgba(127,191,166,.10);--on-accent:#12140f;--quran-paper:#211f1a;color-scheme:dark}}
-:root:not([lang="ar"]):not([lang="ur"]){--ui:system-ui,"Segoe UI","Noto Sans","IBM Plex Sans Arabic",sans-serif;--read:Georgia,"Noto Serif",serif}
+:root:not([lang="ar"]):not([lang="ur"]):not([lang="fa"]){--ui:system-ui,"Segoe UI","Noto Sans","IBM Plex Sans Arabic",sans-serif;--read:Georgia,"Noto Serif",serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--ui);font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
@@ -17,7 +17,7 @@ main{padding:24px 0 48px}
 h1{font-size:24px;line-height:1.45;font-weight:600;margin:8px 0 16px}
 h2{font-size:15px;font-weight:500;color:var(--muted);margin:24px 0 8px}
 .answer{font-family:var(--read);font-size:20px;line-height:1.9;margin:0}
-:root:not([lang="ar"]):not([lang="ur"]) .answer{font-size:18px;line-height:1.75}
+:root:not([lang="ar"]):not([lang="ur"]):not([lang="fa"]) .answer{font-size:18px;line-height:1.75}
 .points{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}.points li::marker{color:var(--accent)}
 .verse{background:var(--quran-paper);border-radius:var(--r-card);padding:16px 20px;margin:0 0 8px}
 .verse q{quotes:"﴿" "﴾";font-family:var(--quran);font-size:22px;line-height:2.1;display:block;text-align:start}

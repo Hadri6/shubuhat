@@ -9,6 +9,9 @@ const LANGS = {
   ar: ["العربية", "rtl", "ar-EG"], en: ["English", "ltr", "en"], zh: ["中文（简体）", "ltr", "zh-CN"], hi: ["हिन्दी", "ltr", "hi-IN"],
   es: ["Español", "ltr", "es"], fr: ["Français", "ltr", "fr"], bn: ["বাংলা", "ltr", "bn-BD"], pt: ["Português", "ltr", "pt-BR"],
   ru: ["Русский", "ltr", "ru"], ur: ["اردو", "rtl", "ur-PK"], id: ["Bahasa Indonesia", "ltr", "id"],
+  tr: ["Türkçe", "ltr", "tr-TR"], fa: ["فارسی", "rtl", "fa-IR"], sw: ["Kiswahili", "ltr", "sw"], ha: ["Hausa", "ltr", "ha"],
+  de: ["Deutsch", "ltr", "de"], tl: ["Filipino", "ltr", "fil-PH"], ta: ["தமிழ்", "ltr", "ta-IN"], vi: ["Tiếng Việt", "ltr", "vi"],
+  it: ["Italiano", "ltr", "it"], ko: ["한국어", "ltr", "ko-KR"],
 };
 const LANG = (() => {
   const q = new URLSearchParams(location.search).get("lang");
@@ -141,6 +144,8 @@ const placesOf = it => {
 S.askedTimes = n => count(n, "place"); S.clipsN = n => typeof n === "number" ? count(n, "clip") : `${n}`;   // computed, not translated
 const askerName = k => (L.askers && L.askers[k]) || k;    // asker labels stay Arabic in the data; the language file names them
 let BOOKS_TR = null;   // Arabic book -> translated book, read off bible.json refs when the language file has no books key
+// the source of a hadith or a book quotation: its name in the reader's language; nothing where the index says "unspecified"
+const srcName = s => /^غير (محدد|مذكور)|^لم يذكر/.test(s || "") ? "" : (LANG !== "ar" && L.sources && L.sources[s]) || digits(s || "");
 const bookName = b => {
   if (L.books && L.books[b]) return L.books[b];
   if (!BTR || !BTR.refs) return b;
@@ -632,7 +637,7 @@ function refsHtml(refs, opts = {}) {
   }).join("")
     + other.map(r => {
       if (r.type !== "bible")
-        return `<blockquote class="cite-plain">${r.quote ? `<q lang="ar" dir="rtl">${esc(r.quote)}</q>` : ""}<cite>${esc(digits(r.ref))}</cite>${src(r)}</blockquote>`;
+        return `<blockquote class="cite-plain">${r.quote ? `<q lang="ar" dir="rtl">${esc(r.quote)}</q>` : ""}${srcName(r.ref) ? `<cite>${esc(srcName(r.ref))}</cite>` : ""}${src(r)}</blockquote>`;
       if (!r.ok) return `<blockquote class="cite-plain"><cite>${esc(digits(r.ref))} · ${T("unverifiedVerse")}</cite>${src(r)}</blockquote>`;
       const status = T(r.m === 0 ? "svdByRef" : "svdMatched");
       const tr = LANG !== "ar" && bibleTr(r.ref);

@@ -199,7 +199,8 @@ let css = () => {
   .ask-link .ask-row { flex-wrap: wrap; }
   .ask-link input { flex: 1 1 100%; }
   .ask-a .pub { padding-block: 10px; margin-top: 4px; }
-  .ask-home a { min-block-size: 44px; box-sizing: border-box; }
+  .ask-home a { min-block-size: 44px; box-sizing: border-box; flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+  .ask-home a:first-child span { min-width: 0; }
   .ask-home a:first-child span { line-height: 1.5; }
   .ask-home a:not(:last-child) span { display: none; }   /* no room for the hint beside the second link */
 }`;

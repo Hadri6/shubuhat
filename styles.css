@@ -53,6 +53,9 @@ button, input, select { font: inherit; color: inherit; letter-spacing: 0; }
 svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 svg.ic.fill { fill: currentColor; stroke: none; }
 [dir="rtl"] .ic-dir { transform: scaleX(-1); }
+/* the arrow of a "back" link points to where reading starts */
+.back .ic-dir { transform: scaleX(-1); }
+[dir="rtl"] .back .ic-dir { transform: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 .shell { max-width: 1120px; margin: 0 auto; padding: 0 16px; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -74,6 +77,9 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 .tabs a.primary + a:not(.primary)::before { content: ""; position: absolute; inset-inline-start: -6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
 .unofficial { color: var(--text-2); white-space: nowrap; }
 
+/* the letter is written in Arabic to an Arabic reader */
+html:not([lang="ar"]) .letter { display: none; }
+
 /* language picker: after the tabs on desktop, beside the name on a phone */
 .tabs { order: 2; }
 .lang-pick { order: 3; height: 36px; width: auto; max-width: 180px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); border-radius: var(--r-ctrl); padding: 0 8px; font-size: 14px; cursor: pointer; }
@@ -81,7 +87,7 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 
 /* other languages: Arabic passages keep Arabic type; translated prose reads in a book serif */
 :root { --ui-ar: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif; --read-ar: "Amiri", "Noto Naskh Arabic", serif; }
-html:not([lang="ar"]):not([lang="ur"]) { --read: "Iowan Old Style", "Palatino Linotype", "Noto Serif", Georgia, serif; }
+html:not([lang="ar"]):not([lang="ur"]):not([lang="fa"]) { --read: "Iowan Old Style", "Palatino Linotype", "Noto Serif", Georgia, serif; }
 html:not([lang="ar"]) [lang="ar"] { font-family: var(--ui-ar); --read: var(--read-ar); }
 .orig-tag { color: var(--text-2); }
 .orig-note { margin: 8px 0 0; }
@@ -240,6 +246,8 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 2px; paddi
   .answer { font-size: 19px; }
   .top { gap: 8px; padding-bottom: 12px; position: static; }  /* two rows of tabs are too tall to keep pinned on a phone */
   .brand { flex: 1 1 0; min-width: 0; }   /* the language picker shares the brand row */
+  .brand-text { min-width: 0; }
+  .unofficial { white-space: normal; }
   .lang-pick { order: 2; height: 44px; max-width: 128px; }
   .tabs { order: 3; }
   /* every tab on screen at once: the three sections on the first row, the four utilities on the second */
@@ -250,6 +258,14 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 2px; paddi
   .tabs a.primary + a:not(.primary) { margin-inline-start: 0; }
   .tabs a.primary + a:not(.primary)::before { display: none; }
   .chip { height: 40px; }
+  html:not([lang="ar"]) .tabs a { font-size: 13px; padding-inline: 2px; overflow-wrap: break-word; hyphens: auto; }
+  html:not([lang="ar"]) .tabs a.primary { font-size: 14px; }
+  html[lang="ta"] .tabs a, html[lang="ta"] .tabs a.primary { font-size: 12px; }
+  /* long names in other languages wrap instead of widening the page */
+  .pp-row .chip, .sc-row .chip, .ask-row .chip { height: auto; min-height: 40px; max-width: 100%; padding-block: 6px; text-align: start; }
+  .vrow { flex-wrap: wrap; row-gap: 4px; }
+  .vrow .t { flex: 1 1 60%; }
+  .vrow .n { white-space: normal; min-width: 0; max-width: 100%; }
   .select { height: 44px; }
   .clear-btn { padding: 10px; margin-inline-end: -8px; }
   .btn { height: 44px; }
@@ -257,6 +273,8 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 2px; paddi
   .toolbar .select { display: none; }
   .intro p { font-size: 15px; }
   .figures { gap: 16px; }
+  html:not([lang="ar"]) :is(.brand-text, .figure) { overflow-wrap: break-word; }
+  html:not([lang="ar"]) .figure { min-width: 0; }
 }
 @media (min-width: 861px) { .filters-m { display: none; } }
 @media (max-width: 1180px) { .tabs .tl { display: none; } .tabs .ts { display: inline; } }

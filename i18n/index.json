@@ -1,3 +1,13 @@
 {
- "langs": {}
+ "langs": {
+  "en": {
+   "name": "English",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
+  }
+ }
 }

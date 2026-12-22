@@ -50,7 +50,12 @@ defaults({
   cmp_fail: "تعذّر تحميل النصوص. تأكد من الاتصال ثم أعد المحاولة",
 });
 const T = (k, ...a) => SH.T(k, ...a), esc = s => SH.esc(s), num = n => SH.num(n);
-const AR = ` lang="ar" dir="rtl"`;   // titles, verses and table cells are Arabic in every interface language
+const AR = ` lang="ar" dir="rtl"`;
+// titles and table cells: from the language file (keys cmpk: cmpt: cmpp: cmpc: cmpr:), else Arabic with its own direction
+const tt = (key, ar) => { const v = SH.lang === "ar" ? key : T(key); return v && v !== key ? v : ar; };
+const own = (key, ar) => tt(key, ar) === ar && SH.lang !== "ar" ? AR : "";
+const tkey = (kind, t) => (kind === "pairs" ? "cmpp:" : "cmpt:") + t.id;
+const title = x => tt(tkey(x[0], x[1]), x[1].title), titleDir = x => own(tkey(x[0], x[1]), x[1].title);
 
 let css = () => {
   css = () => {};
@@ -88,6 +93,9 @@ let css = () => {
 .cmp-v + .cmp-v { margin-block-start: 24px; padding-block-start: 24px; border-block-start: 1px solid var(--line); }
 :root .cmp .cmp-t { margin: 0; font-family: var(--read); font-size: calc(20px * var(--cmp-z, 1)); line-height: 1.95; overflow-wrap: break-word; }
 :root .cmp .q .cmp-t { font-family: var(--quran); font-size: calc(24px * var(--cmp-z, 1)); line-height: 2.2; }
+:root .cmp .cmp-t.tr { font-family: var(--read); font-size: calc(18px * var(--cmp-z, 1)); line-height: 1.7; }
+:root .cmp .cmp-t + .cmp-t.tr { margin-block-start: 12px; }
+:root:is([lang="ur"], [lang="fa"]) .cmp .cmp-t.tr { line-height: 2; }
 .cmp-t .no { font-family: var(--ui-ar); font-size: 16px; color: var(--text-2); margin-inline-end: 4px; }
 .cmp-src { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 8px 0 0; font-size: 14px; color: var(--text-2); }
 .cmp-link { display: inline-flex; align-items: center; min-block-size: 32px; color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
@@ -160,7 +168,7 @@ let css = () => {
 let DATA = null, LOADING = null;
 const load = () => DATA ? Promise.resolve(DATA) : (LOADING ||= fetch("data/compare.json")
   .then(r => { if (!r.ok) throw new Error("compare.json " + r.status); return r.json(); })
-  .then(d => DATA = d).finally(() => { LOADING = null; }));
+  .then(async d => { if (SH.lang !== "ar" && SH.search && SH.search.verses) await SH.search.verses(); return DATA = d; }).finally(() => { LOADING = null; }));
 
 // "النساء ١٥٧–١٥٨": the name in the interface language when the search module knows it, else the label of the data file
 function label(r) {
@@ -171,8 +179,19 @@ function label(r) {
 const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const isQ = r => r.key[0] === "q";
 const link = r => `<a class="cmp-link" href="#/check/${esc(r.key)}">${esc(T("cmp_read"))}</a>`;
-const verse = r => `<p class="cmp-t"${AR}>${r.v.map(([n, t]) => isQ(r) ? `${esc(t)} ۝${arNum(n)}` : `<span class="no">${arNum(n)}</span>${esc(t)}`).join(" ")}</p>`;
-const block = r => `<div class="cmp-v">${verse(r)}<p class="cmp-src"><span>${esc(label(r))}</span>${link(r)}</p></div>`;
+// the published translation of a passage, when every verse of it has one (data/i18n/<lang>/quran.json, bible.json)
+function trans(r) {
+  const s = SH.search;
+  if (SH.lang === "ar" || !s || !s.trVerse) return null;
+  const base = r.key.split("/").slice(0, isQ(r) ? 2 : 3).join("/"), out = r.v.map(([n]) => [n, s.trVerse(`${base}/${n}`)]);
+  return out.every(x => x[1]) ? out : null;
+}
+const plain = (r, tr) => `<p class="cmp-t tr">${tr.map(([n, t]) => `${tr.length > 1 ? `<span class="no">${num(n)}</span>` : ""}${esc(t)}`).join(" ")}</p>`;
+const by = r => trans(r) ? ` · ${SH.search.trSource(isQ(r) ? "q" : "b")}` : "";
+// Quran: the Arabic, then its published meaning. Bible: the published translation, or the Arabic when there is none
+const verse = r => { const tr = trans(r); return tr && !isQ(r) ? plain(r, tr) : arabic(r) + (tr ? plain(r, tr) : ""); };
+const arabic = r => `<p class="cmp-t"${AR}>${r.v.map(([n, t]) => isQ(r) ? `${esc(t)} ۝${arNum(n)}` : `<span class="no">${arNum(n)}</span>${esc(t)}`).join(" ")}</p>`;
+const block = r => `<div class="cmp-v">${verse(r)}<p class="cmp-src"><span>${esc(label(r) + by(r))}</span>${link(r)}</p></div>`;
 
 /* ---------- text size, kept between visits ---------- */
 const SIZES = [.9, 1, 1.15, 1.3, 1.5];
@@ -208,10 +227,10 @@ function draw() {
   const known = [...DATA.kinds.map(k => k.id), "pairs", "table", "quiz"];
   const kind = known.includes(PARTS[0]) ? PARTS[0] : known[0];
   const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
-  const tab = (id, text, ar) => `<a href="#/compare/${esc(id)}" data-f="k:${esc(id)}"${id === kind ? ` aria-current="page"` : ""}${ar ? AR : ""}>${esc(text)}</a>`;
+  const tab = (id, text, dir) => `<a href="#/compare/${esc(id)}" data-f="k:${esc(id)}"${id === kind ? ` aria-current="page"` : ""}${dir || ""}>${esc(text)}</a>`;
   SH.view.innerHTML = `<div class="cmp">
     <h1>${esc(T("cmp_title"))}</h1><p class="cmp-intro">${esc(T("cmp_intro"))}</p>
-    <nav class="cmp-kinds" aria-label="${esc(T("cmp_kinds"))}">${DATA.kinds.map(k => tab(k.id, k.title, true)).join("")}${["pairs", "table", "quiz"].map(k => tab(k, T("cmp_" + k))).join("")}</nav>
+    <nav class="cmp-kinds" aria-label="${esc(T("cmp_kinds"))}">${DATA.kinds.map(k => tab(k.id, tt("cmpk:" + k.id, k.title), own("cmpk:" + k.id, k.title))).join("")}${["pairs", "table", "quiz"].map(k => tab(k, T("cmp_" + k))).join("")}</nav>
     <div class="cmp-body"></div></div>`;
   const root = SH.view.querySelector(".cmp"), body = root.querySelector(".cmp-body");
   if (kind === "table") table(body);
@@ -243,17 +262,17 @@ function topic(root, body, kind) {
   const href = x => `#/compare/${x[0]}/${x[1].id}`, prev = all[i - 1], next = all[i + 1];
   const by = SH.BYID ? SH.BYID() : {}, items = t.ids.map(id => by[id]).filter(Boolean);
   TURN = { prev: prev && href(prev), next: next && href(next) };
-  document.title = `${t.title} · ${T("cmp_title")} · ${T("appName")}`;
-  const turn = (x, dir) => !x ? "" : `<a class="${dir}" href="${esc(href(x))}" data-f="${dir}" rel="${dir}">${dir === "prev" ? SH.icon("back") : ""}<span><small>${esc(T("cmp_" + dir))}</small><span${AR}>${esc(x[1].title)}</span></span>${dir === "next" ? SH.icon("back", "ic-dir") : ""}</a>`;
+  document.title = `${title([kind, t])} · ${T("cmp_title")} · ${T("appName")}`;
+  const turn = (x, dir) => !x ? "" : `<a class="${dir}" href="${esc(href(x))}" data-f="${dir}" rel="${dir}">${dir === "prev" ? SH.icon("back") : ""}<span><small>${esc(T("cmp_" + dir))}</small><span${titleDir(x)}>${esc(title(x))}</span></span>${dir === "next" ? SH.icon("back", "ic-dir") : ""}</a>`;
   const pages = kind === "pairs"
     ? t.r.map(r => `<section class="cmp-page">${block(r)}</section>`)
     : [`<section class="cmp-page q"><h3>${esc(T("cmp_quran"))}</h3>${t.q.map(block).join("")}</section>`,
-       `<section class="cmp-page"><h3>${esc(T("cmp_bible"))} <small>${esc(T("cmp_svd"))}</small></h3>${t.b.map(block).join("")}</section>`];
+       `<section class="cmp-page"><h3>${esc(T("cmp_bible"))} <small>${esc(SH.lang !== "ar" && SH.search.trSource("b") || T("cmp_svd"))}</small></h3>${t.b.map(block).join("")}</section>`];
   body.innerHTML = `<div class="cmp-cols">
-    <nav class="cmp-side" aria-label="${esc(T("cmp_topics"))}">${mine.map(x => `<a href="${esc(href(x))}" data-f="t:${esc(x[1].id)}"${x[1] === t ? ` aria-current="page"` : ""}><bdi lang="ar">${esc(x[1].title)}</bdi></a>`).join("")}</nav>
+    <nav class="cmp-side" aria-label="${esc(T("cmp_topics"))}">${mine.map(x => `<a href="${esc(href(x))}" data-f="t:${esc(x[1].id)}"${x[1] === t ? ` aria-current="page"` : ""}><bdi${titleDir(x)}>${esc(title(x))}</bdi></a>`).join("")}</nav>
     <div>
       <article class="enter">
-        <div class="cmp-head"><h2${AR}>${esc(t.title)}</h2>
+        <div class="cmp-head"><h2${titleDir([kind, t])}>${esc(title([kind, t]))}</h2>
           <div class="cmp-acts"><span class="cmp-size"><button class="btn" type="button" data-size="-1" aria-label="${esc(T("cmp_smaller"))}">${esc(T("cmp_letter"))}</button><button class="btn" type="button" data-size="1" aria-label="${esc(T("cmp_larger"))}">${esc(T("cmp_letter"))}</button></span>
             <button class="btn" type="button" data-copy>${esc(T("cmp_copy"))}</button>${SH.share ? `<button class="btn" type="button" data-share>${esc(T("cmp_share"))}</button>` : ""}</div></div>
         ${kind === "pairs" ? `<p class="cmp-note">${esc(T("cmp_pairs_note"))}</p>` : ""}
@@ -267,12 +286,12 @@ function topic(root, body, kind) {
   const url = location.href.split("#")[0] + href([kind, t]);
   body.querySelector("[data-copy]").onclick = () => copy(asText(kind, t, url));
   const share = body.querySelector("[data-share]");
-  if (share) share.onclick = () => Promise.resolve(SH.share(`${T("cmp_title")}: ${t.title}`, url)).catch(() => prompt("", url));
+  if (share) share.onclick = () => Promise.resolve(SH.share(`${T("cmp_title")}: ${title([kind, t])}`, url)).catch(() => prompt("", url));
 }
 function asText(kind, t, url) {
-  const one = r => `${r.v.map(([n, x]) => r.v.length > 1 ? `${x} (${num(n)})` : x).join(" ")}\n${label(r)}`;
+  const one = r => `${(trans(r) || r.v).map(([n, x]) => r.v.length > 1 ? `${x} (${num(n)})` : x).join(" ")}\n${label(r)}${by(r)}`;
   const group = (name, rs) => `${name}\n\n${rs.map(one).join("\n\n")}`;
-  return [t.title, ...(kind === "pairs" ? [group(T("cmp_bible"), t.r)] : [group(T("cmp_quran"), t.q), group(T("cmp_bible"), t.b)]), url].join("\n\n");
+  return [title([kind, t]), ...(kind === "pairs" ? [group(T("cmp_bible"), t.r)] : [group(T("cmp_quran"), t.q), group(T("cmp_bible"), t.b)]), url].join("\n\n");
 }
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); SH.toast(T("cmp_copied")); } catch { prompt("", text); }
@@ -289,7 +308,8 @@ document.addEventListener("keydown", e => {
 /* ---------- religions ---------- */
 let hidden = new Set(), two = [0, 1];   // kept while the app is open
 function table(body) {
-  const { cols, rows } = DATA.table;
+  const cols = DATA.table.cols.map((c, i) => tt("cmpc:" + i, c)), rows = DATA.table.rows.map((r, i) => r.map((c, j) => tt(`cmpr:${i}:${j}`, c)));
+  const AR = own("cmpc:0", DATA.table.cols[0]);
   document.title = `${T("cmp_table")} · ${T("cmp_title")} · ${T("appName")}`;
   const shown = cols.map((_, i) => i).filter(i => !hidden.has(i));
   const pick = (k, name) => `<select class="select" data-two="${k}" aria-label="${esc(T(name))}">${cols.map((c, i) => `<option value="${i}"${two[k] === i ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>`;
@@ -337,9 +357,9 @@ function quiz(body, focus) {
   }
   const r = DATA.quiz[RUN.order[RUN.i]], given = RUN.answers[RUN.i];
   // before the answer both sources look alike: same letters, same paper, no verse numbers
-  const text = given ? verse(r) : `<p class="cmp-t"${AR}>${esc(r.p || r.v.map(v => v[1]).join(" "))}</p>`;
+  const tr = trans(r), text = given ? verse(r) : tr ? `<p class="cmp-t tr">${tr.map(x => esc(x[1])).join(" ")}</p>` : `<p class="cmp-t"${AR}>${esc(r.p || r.v.map(v => v[1]).join(" "))}</p>`;
   body.innerHTML = `<div class="cmp-quiz"><header><h2 tabindex="-1">${esc(T("cmp_quiz_ask"))}</h2><span>${esc(T("cmp_quiz_at", num(RUN.i + 1), num(n)))}</span></header>
-    <div class="cmp-page${given && r.src === "q" ? " q" : ""}">${text}${given ? `<p class="cmp-src"><span>${esc(label(r))}</span>${link(r)}</p>` : ""}</div>
+    <div class="cmp-page${given && r.src === "q" ? " q" : ""}">${text}${given ? `<p class="cmp-src"><span>${esc(label(r) + by(r))}</span>${link(r)}</p>` : ""}</div>
     ${given ? `<div class="cmp-res"><p role="status">${esc(T(given === r.src ? "cmp_quiz_right" : "cmp_quiz_wrong", name(r)))}</p>
       <button class="btn primary" type="button" data-next>${esc(T(RUN.i + 1 < n ? "cmp_quiz_next" : "cmp_quiz_end"))}</button></div>`
     : `<div class="cmp-ans"><button class="btn" type="button" data-a="q">${esc(T("cmp_quiz_q"))}</button><button class="btn" type="button" data-a="b">${esc(T("cmp_quiz_b"))}</button></div>`}</div>`;
