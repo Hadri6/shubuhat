@@ -31,7 +31,9 @@ defaults({
   ask_topic: "أجاب عنه الشيخ في هذا الموضوع",
   ask_found: "وجدنا {0}",
   ask_nothing: "لم نجد في الفهرس ما يشبه سؤالك",
-  ask_none: "لم أجد جوابي",
+  ask_none: "لم أجد جوابي، أرسل السؤال",
+  ask_near: "وجدنا {0} قد يكون فيها جوابك",
+  ask_near_go: "راجعها أولاً",
   ask_send_h: "أرسل سؤالك إلى الشيخ",
   ask_who: "من يسأل؟ (اختياري)",
   ask_who_: "أفضّل ألا أذكر", ask_who_muslim: "مسلم", ask_who_christian: "مسيحي", ask_who_jewish: "يهودي", ask_who_atheist: "ملحد أو لا ديني", ask_who_other: "غير ذلك",
@@ -124,13 +126,15 @@ let css = () => {
 .ask-under .n { margin-inline-start: auto; white-space: nowrap; }
 .ask .bad { color: var(--ask-warn); }
 .ask-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ask-start { margin-top: 12px; }
+.ask-start { margin-top: 20px; }
 .ask-start > span { color: var(--text-2); font-size: 14px; margin-inline-end: 4px; }
 .ask-sec { margin-top: 32px; }
 .ask-sec[hidden], .ask [hidden] { display: none; }
 .ask-found { color: var(--text-2); margin: 0; }
-.ask-none { margin-top: 16px; }
-.ask-send { margin-top: 32px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+.ask-none, .ask-main { margin-top: 16px; }
+.ask-near { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ask-near:empty { display: none; }
+.ask-send { margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
 .ask-send .select { max-width: 280px; display: block; background: var(--bg); }
 .ask-send ul { margin: 20px 0; padding-inline-start: 20px; color: var(--text-2); display: flex; flex-direction: column; gap: 4px; }
 .ask-send li::marker { color: var(--accent); }
@@ -189,7 +193,7 @@ let css = () => {
   .ask textarea { padding: 12px 16px; }
   .ask-send { padding: 16px; }
   .ask-send .select { max-width: none; }
-  .ask-send .btn.primary { inline-size: 100%; justify-content: center; }
+  .ask-main, .ask-send .btn.primary { inline-size: 100%; justify-content: center; }
   .ask-q summary, .ask-body.solo { padding: 16px; }
   .ask-body { padding: 0 16px 16px; }
   .ask-link .ask-row { flex-wrap: wrap; }
@@ -302,14 +306,15 @@ function renderAsk() {
       <label for="ask-in">${t("ask_label")}</label>
       <textarea id="ask-in" placeholder="${t("ask_ph")}" aria-describedby="ask-bad ask-n">${esc(draft)}</textarea>
       <div class="ask-under"><p class="bad" id="ask-bad" role="alert"></p><p class="n" id="ask-n"></p></div>
+      <button class="btn primary ask-main" type="button">${t("ask_send")}</button>
+      <section class="ask-send" hidden></section>
       <div class="ask-row ask-start" role="group" aria-label="${t("ask_start")}"><span aria-hidden="true">${t("ask_start")}</span>${STARTS.map(s => `<button class="chip" type="button" data-s="${s}" aria-pressed="false">${t("ask_" + s)}</button>`).join("")}</div>
       <p class="ask-vh" role="status" data-say></p>
       <section class="ask-sec" data-res hidden></section>
       <button class="btn ask-none" type="button" hidden>${t("ask_none")}</button>
-      <section class="ask-send" hidden></section>
     </form>
     <section class="ask-sec" data-mine ${n ? "" : "hidden"}></section></div>`;
-  const root = v.querySelector(".ask"), $ = s => root.querySelector(s), box = $("textarea"), res = $("[data-res]"), none = $(".ask-none"), step = $(".ask-send");
+  const root = v.querySelector(".ask"), $ = s => root.querySelector(s), box = $("textarea"), res = $("[data-res]"), none = $(".ask-none"), main = $(".ask-main"), step = $(".ask-send");
   const live = () => root.isConnected;
 
   /* the state of sending, said once under the title */
@@ -331,37 +336,44 @@ function renderAsk() {
     box.setAttribute("aria-invalid", "true"); box.focus();
   };
 
-  let shown = "";
+  let shown = "", found = 0;
+  /* sending comes after a look at what is already answered: the step says how many entries are close */
+  const near = () => {
+    const p = step.querySelector(".ask-near"); if (!p) return;
+    p.innerHTML = found ? `<span>${t("ask_near", SH.count(found, "entry"))}</span><button class="btn" type="button">${t("ask_near_go")}</button>` : "";
+    p.querySelector("button")?.addEventListener("click", () => { res.scrollIntoView({ block: "start" }); res.querySelector("h2")?.focus({ preventScroll: true }); });
+  };
   const suggest = async topic => {
     const text = box.value.trim(), key = topic || text, enough = !!topic || words(text).length >= 3, turn = ++TURN;
     root.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === topic)));
-    step.hidden = !(stepOpen && text); none.hidden = !step.hidden || !(topic || text.length >= MIN);
-    if (!enough) { shown = ""; res.hidden = true; res.innerHTML = ""; $("[data-say]").textContent = ""; return; }
+    step.hidden = !(stepOpen && text); main.hidden = !step.hidden; none.hidden = !step.hidden || !(topic || text.length >= MIN);
+    if (!enough) { shown = ""; found = 0; near(); res.hidden = true; res.innerHTML = ""; $("[data-say]").textContent = ""; return; }
     if (key === shown) return;
     const items = await similar(topic ? T(`ask_${topic}_q`).split("|") : pieces(text), () => turn === TURN && live());
     if (!items) return;
-    shown = key; res.hidden = false;
+    shown = key; res.hidden = false; found = topic ? 0 : items.length; near();
     $("[data-say]").textContent = items.length ? T("ask_found", SH.count(items.length, "entry")) : T("ask_nothing");
-    res.innerHTML = items.length ? `<h2>${t(topic ? "ask_topic" : "ask_similar")}</h2>${cards(items)}` : `<p class="ask-found">${t("ask_nothing")}</p>`;
+    res.innerHTML = items.length ? `<h2 tabindex="-1">${t(topic ? "ask_topic" : "ask_similar")}</h2>${cards(items)}` : `<p class="ask-found">${t("ask_nothing")}</p>`;
     if (!items.length && text.length >= MIN && step.hidden) showStep(false);
   };
 
   const showStep = async focus => {
-    stepOpen = true; none.hidden = true; step.hidden = false;
+    stepOpen = true; none.hidden = main.hidden = true; step.hidden = false;
     if (!step.firstChild) await drawStep();
     if (focus && live()) { step.scrollIntoView({ block: "center" }); step.querySelector("h2")?.focus({ preventScroll: true }); }
   };
   const drawStep = async fresh => {
     const open = await state(fresh);
     if (!live()) return;
-    step.innerHTML = open ? `<h2 tabindex="-1">${t("ask_send_h")}</h2>
+    step.innerHTML = open ? `<h2 tabindex="-1">${t("ask_send_h")}</h2><p class="ask-near"></p>
       <label for="ask-who">${t("ask_who")}</label>
       <select class="select" id="ask-who">${WHO.map(w => `<option value="${w}" ${w === who ? "selected" : ""}>${t("ask_who_" + w)}</option>`).join("")}</select>
       <div class="ask-hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
       <ul><li>${t("ask_n1")}</li><li>${t("ask_n2")}</li><li>${t("ask_n3")}</li><li>${t("ask_n4")}</li></ul>
       <button class="btn primary" type="submit" aria-disabled="${sending}">${t(sending ? "ask_sending" : "ask_send")}</button>
       <p class="bad err" role="alert"></p>`
-      : `<h2 tabindex="-1">${t("ask_send_h")}</h2><p>${t("ask_closed")}</p><button class="btn" type="button" data-again>${t("ask_retry")}</button>`;
+      : `<h2 tabindex="-1">${t("ask_send_h")}</h2><p>${t("ask_closed")}</p><p class="ask-near"></p><button class="btn" type="button" data-again>${t("ask_retry")}</button>`;
+    near();
     step.querySelector("#ask-who")?.addEventListener("change", e => { who = e.target.value; });
     step.querySelector("[data-again]")?.addEventListener("click", async e => {
       e.currentTarget.setAttribute("aria-disabled", "true"); await drawStep(true); if (live()) step.querySelector("h2")?.focus();
@@ -401,6 +413,12 @@ function renderAsk() {
   $(".ask-start").addEventListener("click", e => {
     const b = e.target.closest("[data-s]"); if (!b) return;
     clearTimeout(tm); suggest(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.s);
+  });
+  main.addEventListener("click", () => {
+    const k = box.value.trim().length;
+    if (k < MIN || k > MAX) return invalid(k > MAX ? "long" : "short");
+    clearTimeout(tm); if (box.value.trim() !== shown) suggest();
+    showStep(true);
   });
   none.addEventListener("click", () => { if (box.value.trim().length >= MIN) return showStep(true); box.scrollIntoView({ block: "center" }); box.focus({ preventScroll: true }); });
   $("form").addEventListener("submit", e => { e.preventDefault(); send(); });
