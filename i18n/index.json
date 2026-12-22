@@ -8,6 +8,87 @@
    "items": 12.2,
    "quran": 100,
    "bible": 100
+  },
+  "zh": {
+   "name": "中文",
+   "dir": "ltr",
+   "ui": 99,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 99
+  },
+  "hi": {
+   "name": "हिन्दी",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
+  },
+  "es": {
+   "name": "Español",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
+  },
+  "fr": {
+   "name": "Français",
+   "dir": "ltr",
+   "ui": 99,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 95
+  },
+  "bn": {
+   "name": "বাংলা",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
+  },
+  "pt": {
+   "name": "Português",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
+  },
+  "ru": {
+   "name": "Русский",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 94
+  },
+  "ur": {
+   "name": "اردو",
+   "dir": "rtl",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 98
+  },
+  "id": {
+   "name": "Bahasa Indonesia",
+   "dir": "ltr",
+   "ui": 98,
+   "forms": 100,
+   "items": 12.2,
+   "quran": 100,
+   "bible": 100
   }
  }
 }
