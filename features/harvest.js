@@ -66,12 +66,11 @@
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .hv-ev.q .x { font-family: var(--quran); }
 .hv-empty { color: var(--muted); font-size: 14px; margin: 0; }
-.hv-jump { margin-inline-start: 8px; }
+.hv-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .hv-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }
 .hv-filters .chip { display: inline-flex; align-items: center; }
 @media (max-width: 860px) {
   .hv-grid { grid-template-columns: 1fr; gap: 32px; }
-  .hv-jump { margin-inline-start: 0; }
 }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="hv-css">${CSS}</style>`);
 
@@ -183,6 +182,7 @@
     const N = SH.num, THIS = { this: T(live ? "hv_thisLive" : "hv_thisVideo") };
 
     const ytBtn = $view.querySelector(".prose .btn");
+    ytBtn?.parentElement.classList.add("hv-row");
     ytBtn?.insertAdjacentHTML("afterend", `<button class="btn hv-jump" type="button" id="hv-jump">${T("hv_title")}</button>`);
 
     $view.insertAdjacentHTML("beforeend", `<section class="hv enter" id="hv" aria-labelledby="hv-h">
