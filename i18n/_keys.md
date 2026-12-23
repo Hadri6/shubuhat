@@ -1011,4 +1011,4 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | cmpr:9:3 | text | الولادة لأم يهودية أو التهوّد | features/compare.js |
 | cmpr:9:4 | text | لا دخول، بل رأي | features/compare.js |
 
-Also in ar.json: `cats` (20 category names, key → name), `askers` (16 asker labels, Arabic label → name), `books` (56 Bible book names, Arabic name → name).
+Also in ar.json: `cats` (20 category names, key → name), `askers` (16 asker labels, Arabic label → name), `books` (55 Bible book names, Arabic name → name).
