@@ -55,9 +55,10 @@ const locale = () => { const l = K()?.lang() || "ar"; return l === "ar" ? "ar-EG
 const cnt = (n, w) => { try { return SH.count ? SH.count(n, w) : SH.num(n); } catch { return SH.num(n); } };
 
 /* ---------- index & search ---------- */
-let IDX = null;
+let IDX = null, FROM = null;   // FROM: the search index it was made of (a new one when more translations arrive)
 function index() {
-  if (IDX) return IDX;
+  if (IDX && FROM === SH.IDX) return IDX;
+  FROM = SH.IDX;
   let recs = null;
   if (SH.IDX) recs = new Map(SH.IDX.map(r => [r.it.id, r]));
   else if (SH.search?.build) { try { recs = new Map(SH.search.build(SH.DB.items).map(r => [r.it.id, r])); } catch (e) { console.error(e); } }

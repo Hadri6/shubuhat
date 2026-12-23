@@ -247,13 +247,30 @@ async function loadLanguage() {
 // translated q/a/p over the Arabic items; the original stays on it._ar so a reader can compare
 function applyTranslation(tr) {
   for (const it of DB.items) {
+    if (it._tr) continue;
     const t = tr[it.id];
     if (t && t.q) {
       it._ar = { q: it.q, a: it.a, p: it.p };
       it.q = t.q; if (t.a) it.a = t.a; if (Array.isArray(t.p) && t.p.length === (it.p || []).length) it.p = t.p;
-      it._tr = 1;
+      it._tr = 1; delete it._orig;
     } else it._orig = 1;
   }
+}
+const buildIndex = () => SH.IDX = IDX = SH.search?.build ? SH.search.build(DB.items)   // features reuse the search index instead of building their own
+  : DB.items.map(it => ({ it, q: norm(it.q + (it._ar ? " " + it._ar.q : "")),
+    body: norm([it.a, ...(it.p || []), ...(it.tags || []), ...(it._ar ? [it._ar.a, ...(it._ar.p || [])] : [])].join(" ")) }));
+
+/* the less asked entries of a language (more.json, several MB) come after the page is usable, so a phone opens as fast
+   as before. The page is drawn again with them only while the reader is at its top and not typing; anywhere else the
+   next page they open has them */
+async function loadMore() {
+  const more = await getJSON(`data/i18n/${LANG}/more.json`);
+  if (!more) return;
+  applyTranslation(more);
+  if (!IDX.length) return;      // boot is still waiting for this file and builds the index itself
+  buildIndex();
+  const redraw = () => { if ((window.scrollY || 0) < 200 && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) route(); };
+  if (/^#?\/?(muslims|bible|s|v|saved)?(\/|\?|$)/.test(location.hash)) redraw();
 }
 
 function langPicker(avail) {
@@ -306,10 +323,10 @@ async function boot() {
   Object.assign(SH, { DB, VIDS, CAT, BYID, T, num, count, unit, digits, placesOf, esc, icon, norm, fmtTime, card, clipRow, play, share, toast,
     modeOf, saved, toggleSave, view: $view, MODE_HASH, askerName, bookName, listJoin, refsHtml, quranTr, bibleTr, L });
   await SH.ready;   // the search engine and the feature routes are registered: build with them, never with a stand-in
-  IDX = SH.search?.build ? SH.search.build(DB.items)
-    : DB.items.map(it => ({ it, q: norm(it.q + (it._ar ? " " + it._ar.q : "")),
-      body: norm([it.a, ...(it.p || []), ...(it.tags || []), ...(it._ar ? [it._ar.a, ...(it._ar.p || [])] : [])].join(" ")) }));
-  SH.IDX = IDX;  // features reuse the search index instead of building their own
+  const more = tr ? loadMore() : null;
+  // a link straight to one of those entries waits for its translation instead of showing Arabic first
+  if (more && BYID()[parseHash().parts[1]]?._orig) await more;
+  buildIndex();
   document.getElementById("updated").textContent = `${T("updated")}: ${new Date(DB.updated).toLocaleDateString(LANGS[LANG][2], { day: "numeric", month: "long", year: "numeric" })}`;
   window.addEventListener("hashchange", route);
   route();
@@ -321,7 +338,7 @@ async function boot() {
 function warmOffline() {
   if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
   const urls = ["data/shubuhat.json", "data/videos.json", "i18n/index.json"];
-  if (LANG !== "ar") urls.push(`i18n/${LANG}.json`, ...["items", "quran", "bible"].map(f => `data/i18n/${LANG}/${f}.json`));
+  if (LANG !== "ar") urls.push(`i18n/${LANG}.json`, ...["items", "more", "quran", "bible"].map(f => `data/i18n/${LANG}/${f}.json`));
   navigator.serviceWorker.ready.then(reg => {
     if (!reg.active) return;
     const ch = new MessageChannel();

@@ -664,8 +664,8 @@
    "other": "{n} atıf"
   },
   "indexed": {
-   "one": "1 dizine eklenen video",
-   "other": "{n} dizine eklenen video"
+   "one": "dizine eklenen 1 video",
+   "other": "dizine eklenen {n} video"
   },
   "prep_answer": {
    "one": "1 cevap",

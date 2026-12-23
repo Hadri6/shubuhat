@@ -67,7 +67,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | listSep | text | ،  | app.js |
 | live | text | بث | app.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/live.js, features/share.js |
 | loadError | text | تعذّر تحميل البيانات | app.js |
-| more | text | عرض المزيد | app.js, search.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/prep.js |
+| more | text | عرض المزيد | app.js, search.js, features/ask.js, features/check.js, features/evidence.js, features/harvest.js, features/live.js, features/prep.js |
 | muslimsText | text | أسئلة طرحها مسلمون على الشيخ في بثوثه: في العقيدة والفقه والقرآن والسنة والأسرة، وكيف ي… | app.js |
 | muslimsTitle | text | أسئلة المسلمين التي أجاب عنها الشيخ زين خير الله | app.js |
 | navLabel | text | الأقسام | app.js |

@@ -6,7 +6,7 @@
   "locale": "id"
  },
  "aboutChannelsTitle": "Saluran",
- "aboutHow1": "Sebagian besar video ditranskripsi dari terjemahan otomatis bahasa Arab di YouTube. Sekitar {0} video tidak memiliki terjemahan, sehingga ditranskripsi dengan model Whisper, pengubah ucapan menjadi teks, di komputer lokal. Dari transkrip itu, pertanyaan dan ringkasan jawaban diambil secara otomatis, lalu pertanyaan yang berulang digabung dalam satu entri.",
+ "aboutHow1": "Sebagian besar video ditranskripsi dari takarir otomatis bahasa Arab di YouTube. Sekitar {0} video tidak memiliki takarir, sehingga ditranskripsi dengan model Whisper, pengubah ucapan menjadi teks, di komputer lokal. Dari transkrip itu, pertanyaan dan ringkasan jawaban diambil secara otomatis, lalu pertanyaan yang berulang digabung dalam satu entri.",
  "aboutHow2": "Setiap ringkasan bersumber dari satu dialog, yaitu dialog asal ringkasan itu. Tombol «Tonton dialog» membukanya pada saat pertanyaan diajukan, sehingga jawabannya muncul sebentar kemudian. Di bawah sumber tercantum bagian lain tempat Syekh membahas persoalan yang sama, mungkin dengan rumusan berbeda.",
  "aboutHow3": "Ayat Al-Qur'an dicocokkan dengan teks mushaf sebelum ditampilkan, dan yang tidak cocok dibuang. Teks Alkitab diambil dari terjemahan Arab Van Dyck, dan di bawah setiap teks disebutkan apakah sudah dicocokkan dengan ucapan Syekh atau diambil hanya berdasarkan nomor rujukan. Hadis dan kutipan lain ditampilkan sebagaimana diucapkan beliau, dan takhrijnya belum diperiksa.",
  "aboutHow4": "Kedua saluran berisi {0} video dan siaran langsung. Sampai sekarang {1} di antaranya sudah diindeks, dan indeks diperbarui setiap kali satu kelompok baru selesai.",

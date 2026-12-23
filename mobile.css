@@ -64,6 +64,10 @@
   }
   :root .doc .actions > * { flex: 0 0 auto; justify-content: center; padding-inline: 10px; gap: 6px; white-space: nowrap; }
   :root .doc .actions > :first-child { flex: 1 1 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* longer words than the Arabic: share and save keep their icon (the word stays for screen readers), so the main button is readable */
+  :root:not([lang="ar"]) .doc .actions > :is(#share, #save), :root:not([lang="ar"]) .doc .actions > #save span { font-size: 0; }
+  :root:not([lang="ar"]) .doc .actions > :is(#share, #save) { gap: 0; inline-size: 48px; padding-inline: 0; }
+  :root:not([lang="ar"]) .doc .actions > .primary { white-space: normal; line-height: 1.25; }
 
   /* the share sheet and the live room carry their own phone rules (features/share.js, features/live.js) */
 

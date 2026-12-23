@@ -1,6 +1,6 @@
 // Offline: app shell cache-first; data, scripts and translations stale-while-revalidate (new batches show up on next open).
 // Languages are fetched on demand (i18n/<lang>.json, data/i18n/<lang>/*), so only the reader's language is ever cached.
-const V = "shubuhat-202612230240";
+const V = "shubuhat-202612230616";
 const SHELL = ["./", "index.html", "styles.css", "mobile.css", "app.js", "search.js", "features/evidence.js", "features/live.js", "features/share.js", "features/school.js", "features/prep.js", "features/harvest.js", "features/quote.js", "features/check.js", "features/compare.js", "features/ask.js", "manifest.webmanifest", "img/sheikh.jpg", "img/icon-192.png"];
 
 // the data the app cannot open without: stored at install, so a second visit works offline even when the first
