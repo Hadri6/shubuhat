@@ -77,7 +77,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | offlineReady | text | محفوظ على الجهاز، يعمل دون اتصال | app.js |
 | openYoutube | text | افتح في يوتيوب | app.js |
 | origLabel | text | النص الأصلي | app.js |
-| origNote | text | لم يُترجم هذا المدخل بعد، فهو معروض بنصه العربي | app.js |
+| origNote | text | لم يُترجم هذا المدخل بعد، فهو معروض بنصه العربي | app.js, features/compare.js |
 | otherNote | text | قد تختلف صياغة السؤال والرد من حوار إلى آخر | app.js |
 | otherTitle | text | مواضع أخرى تناول فيها الشيخ المسألة | app.js |
 | otherTitleB | text | مواضع أخرى طرح فيها الشيخ الإشكال | app.js |
@@ -110,7 +110,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | srcTitle | text | مصدر هذه الخلاصة | app.js |
 | srcTitleB | text | مصدر هذا الإشكال | app.js |
 | startsAt | text | يبدأ الحوار عند | app.js |
-| summaryNote | text | هذه خلاصة مستخرجة آلياً من تفريغ المقطع، والمرجع كلام الشيخ في المقطع نفسه | app.js |
+| summaryNote | text | هذه خلاصة مستخرجة آلياً من تفريغ المقطع، والمرجع كلام الشيخ في المقطع نفسه | app.js, features/compare.js |
 | svdByRef | text | استُرجع برقم الشاهد ولم يُطابَق لفظه | app.js, features/harvest.js |
 | svdMatched | text | طوبق مع كلام الشيخ | app.js, features/harvest.js |
 | svdSource | text | ترجمة فاندايك | app.js |
@@ -127,7 +127,7 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | theAnswer | text | خلاصة الرد | app.js |
 | theIssue | text | عرض الإشكال | app.js |
 | toolsText | text | أدوات مبنية على الفهرس نفسه، تعين على البحث والتحضير للحوار | app.js |
-| trNote | text | ترجمة آلية لخلاصة عربية. المرجع كلام الشيخ في المقطع | app.js |
+| trNote | text | ترجمة آلية لخلاصة عربية. المرجع كلام الشيخ في المقطع | app.js, features/compare.js |
 | unofficial | text | فهرس مستقل غير رسمي | app.js |
 | unverifiedVerse | text | لم نعثر على هذا الشاهد في الترجمة، فارجع إلى المقطع | app.js, features/harvest.js |
 | updateNow | text | تحديث | app.js |
@@ -271,15 +271,19 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | chk_try | text | جرّب | features/check.js |
 | chk_wrote | text | في الاقتباس | features/check.js |
 | cmp_again | text | أعد المحاولة | features/compare.js |
+| cmp_asked | text | كما طُرح على الشيخ زين | features/compare.js |
 | cmp_bible | text | الكتاب المقدس | features/compare.js |
+| cmp_chr | text | الإسلام والمسيحية | features/compare.js |
 | cmp_col_1 | text | الدين الأول | features/compare.js |
 | cmp_col_2 | text | الدين الثاني | features/compare.js |
 | cmp_cols | text | اضغط اسم الدين لإخفاء عموده أو إظهاره. يبقى عمودان على الأقل | features/compare.js |
 | cmp_copied | text | نُسخت المقارنة | features/compare.js |
 | cmp_copy | text | نسخ المقارنة | features/compare.js |
+| cmp_doors | text | طرفا المقارنة | features/compare.js |
 | cmp_doubts | text | شبهات في هذا الموضوع | features/compare.js |
 | cmp_fail | text | تعذّر تحميل النصوص. تأكد من الاتصال ثم أعد المحاولة | features/compare.js |
-| cmp_intro | text | نصوص القرآن والكتاب المقدس في الموضوع الواحد، جنباً إلى جنب. النصوص كما هي دون تعليق، و… | features/compare.js |
+| cmp_full | text | الجواب كاملاً مع المقطع | features/compare.js |
+| cmp_intro | text | الموضوع الواحد عند الطرفين جنباً إلى جنب، بنصوصه ومصادره. وتحت كل آية أو عدد رابط يفتح … | features/compare.js |
 | cmp_kinds | text | أنواع المقارنة | features/compare.js |
 | cmp_larger | text | تكبير النص | features/compare.js |
 | cmp_letter | text | أ | features/compare.js |
@@ -300,14 +304,16 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | cmp_quiz_score | template | الإجابات الصحيحة: {0} من {1} | features/compare.js |
 | cmp_quiz_wrong | template | إجابة خاطئة. النص من {0} | features/compare.js |
 | cmp_quran | text | القرآن الكريم | features/compare.js |
+| cmp_raised | text | كما أورده الشيخ زين | features/compare.js |
 | cmp_read | text | اقرأ السياق | features/compare.js |
 | cmp_share | text | مشاركة | features/compare.js |
 | cmp_smaller | text | تصغير النص | features/compare.js |
+| cmp_src | text | المصدر | features/compare.js |
 | cmp_subject | text | الموضوع | features/compare.js |
 | cmp_svd | text | ترجمة فاندايك | features/compare.js |
 | cmp_table | text | جدول الأديان | features/compare.js |
 | cmp_title | text | قارن بنفسك | features/compare.js |
-| cmp_tool_desc | text | نصوص القرآن والكتاب المقدس في الموضوع الواحد، ومعها جدول الأديان واختبار قصير في معرفة … | features/compare.js |
+| cmp_tool_desc | text | الإسلام مع المسيحية واليهودية والإلحاد، والسنة مع الشيعة، موضوعاً موضوعاً، ومعها جدول ا… | features/compare.js |
 | cmp_topics | text | المواضيع | features/compare.js |
 | ev_all | text | فهرس الأدلة | features/evidence.js |
 | ev_bad_ref | text | اكتب اسم السورة أو السفر ثم الرقم | features/evidence.js |
@@ -743,6 +749,202 @@ Kinds: **text** plain string · **template** has `{0}`/`{name}` placeholders tha
 | cmpt:author | text | كيف يعرّف الكتاب بنفسه؟ | features/compare.js |
 | cmpt:creation | text | أيام الخلق | features/compare.js |
 | cmpt:embryo | text | تكوين الجنين | features/compare.js |
+| cmpd:jew | text | الإسلام واليهودية | features/compare.js |
+| cmpd:jew:a | text | الإسلام | features/compare.js |
+| cmpd:jew:b | text | اليهودية | features/compare.js |
+| cmpd:jew:note | text | المذكور هنا هو المشهور في اليهودية الحاخامية، ولليهود في بعض المسائل أقوال أخرى. نصوص ا… | features/compare.js |
+| cmpt:jew-one | text | وحدانية الله | features/compare.js |
+| cmpx:jew-one:a | text | الله واحد أحد، ليس كمثله شيء، ولا ولد له. | features/compare.js |
+| cmpx:jew-one:b | text | الله واحد لا شريك له ولا جسم. ويتلو اليهودي الملتزم «اسمع يا إسرائيل» كل صباح ومساء. | features/compare.js |
+| cmps:jew-one:b:0 | text | ابن ميمون، مشنه توراة، أسس التوراة 1:7 | features/compare.js |
+| cmpt:jew-attributes | text | الندم والتعب | features/compare.js |
+| cmpx:jew-attributes:a | text | الله منزّه عن التعب والنسيان وعن كل نقص. | features/compare.js |
+| cmpx:jew-attributes:b | text | في التوراة نصوص تنسب إليه الندم والاستراحة. وحملها ابن ميمون وكثير من مفسريهم على المجا… | features/compare.js |
+| cmps:jew-attributes:b:0 | text | ابن ميمون، دلالة الحائرين 1:26 | features/compare.js |
+| cmps:jew-attributes:b:1 | text | ابن ميمون، دلالة الحائرين 1:29 | features/compare.js |
+| cmps:jew-attributes:b:2 | text | ابن ميمون، دلالة الحائرين 1:67 | features/compare.js |
+| cmpt:jew-muhammad | text | نبوة محمد ﷺ | features/compare.js |
+| cmpx:jew-muhammad:a | text | محمد ﷺ خاتم النبيين، ورسالته إلى الناس كافة. | features/compare.js |
+| cmpx:jew-muhammad:b | text | انقطعت النبوة عندهم بعد حجّي وزكريا وملاخي، وشريعة التوراة باقية لا تُنسخ. ولذلك لا يؤم… | features/compare.js |
+| cmps:jew-muhammad:b:0 | text | التلمود البابلي، يوما 9ب | features/compare.js |
+| cmps:jew-muhammad:b:1 | text | ابن ميمون، مشنه توراة، أسس التوراة 9:1 | features/compare.js |
+| cmpt:jew-jesus | text | المسيح عيسى عليه السلام | features/compare.js |
+| cmpx:jew-jesus:a | text | عيسى هو المسيح ورسول الله، وُلد من مريم العذراء، ولم يقتله اليهود ولم يصلبوه. | features/compare.js |
+| cmpx:jew-jesus:b | text | ليس هو المسيح عندهم ولا نبياً. وينتظرون مسيحاً من البشر، من نسل داود. | features/compare.js |
+| cmps:jew-jesus:b:0 | text | ابن ميمون، مشنه توراة، الملوك والحروب 11 | features/compare.js |
+| cmpt:jew-chosen | text | الشعب المختار | features/compare.js |
+| cmpx:jew-chosen:a | text | لا فضل لأحد بنسبه، وأكرم الناس عند الله أتقاهم. | features/compare.js |
+| cmpx:jew-chosen:b | text | اختار الله بني إسرائيل لحمل التوراة ووصاياها، ويقترن هذا الاختيار عندهم بمحاسبة أشد. وم… | features/compare.js |
+| cmps:jew-chosen:b:0 | text | التلمود البابلي، يفاموت 47ب | features/compare.js |
+| cmpt:jew-torah | text | التوراة وحفظها | features/compare.js |
+| cmpx:jew-torah:a | text | أنزل الله التوراة على موسى هدى ونوراً، ثم وقع التحريف فيما بأيدي أهل الكتاب. | features/compare.js |
+| cmpx:jew-torah:b | text | التوراة كلها من الله لموسى. وفي التلمود قولان في الآيات الثماني الأخيرة، وفيها خبر موت … | features/compare.js |
+| cmps:jew-torah:b:0 | text | التلمود البابلي، بابا بترا 15أ | features/compare.js |
+| cmpt:jew-uzair | text | عُزير | features/compare.js |
+| cmpx:jew-uzair:a | text | نقل القرآن عن اليهود قولهم إن عزيراً ابن الله، وأبطله. | features/compare.js |
+| cmpx:jew-uzair:b | text | يُعرف عندهم باسم عزرا، وهو كاهن وكاتب أعاد تعليم الشريعة بعد السبي البابلي. ولا يقول ال… | features/compare.js |
+| cmps:jew-uzair:b:0 | text | التلمود البابلي، سوكا 20أ | features/compare.js |
+| cmpt:jew-prophets | text | عصمة الأنبياء | features/compare.js |
+| cmpx:jew-prophets:a | text | الأنبياء أئمة هدى اصطفاهم الله، وهم منزّهون عن الكبائر. | features/compare.js |
+| cmpx:jew-prophets:b | text | الأنبياء والملوك بشر قد يذنبون. وتنسب كتبهم إلى داود وسليمان ذنوباً كبيرة، وفي التلمود … | features/compare.js |
+| cmps:jew-prophets:b:0 | text | التلمود البابلي، شبات 56أ–ب | features/compare.js |
+| cmpt:jew-ishmael | text | إسماعيل وإسحاق | features/compare.js |
+| cmpx:jew-ishmael:a | text | إسماعيل وإسحاق نبيان كريمان. ورفع إبراهيم وإسماعيل قواعد البيت الحرام. | features/compare.js |
+| cmpx:jew-ishmael:b | text | العهد في إسحاق ونسله، ولإسماعيل وعد بأمة كبيرة. | features/compare.js |
+| cmps:jew-ishmael:b:0 | text | التلمود البابلي، سنهدرين 59ب | features/compare.js |
+| cmpt:jew-sabbath | text | السبت والجمعة | features/compare.js |
+| cmpx:jew-sabbath:a | text | الجمعة يوم صلاة جامعة، والعمل مباح قبلها وبعدها. | features/compare.js |
+| cmpx:jew-sabbath:b | text | السبت يوم راحة وعبادة، ويحرم فيه العمل. وعدّت المشناه 39 نوعاً من الأعمال المحرّمة. | features/compare.js |
+| cmps:jew-sabbath:b:0 | text | المشناه، شبات 7:2 | features/compare.js |
+| cmpt:jew-food | text | الطعام | features/compare.js |
+| cmpx:jew-food:a | text | الأصل في الطيبات الحِلّ، والمحرّمات معدودة، وذبائح أهل الكتاب حلال بشروطها. | features/compare.js |
+| cmpx:jew-food:b | text | يحل من البهائم ما شُقّ ظلفه واجترّ، ويُشترط الذبح على طريقتهم، ولا يجمعون بين اللحم وال… | features/compare.js |
+| cmps:jew-food:b:0 | text | المشناه، حولين 8:1 | features/compare.js |
+| cmps:jew-food:b:1 | text | المشناه، حولين 2:1 | features/compare.js |
+| cmpt:jew-women | text | الحيض | features/compare.js |
+| cmpx:jew-women:a | text | يحرم الجماع وقت الحيض وحده، أما المؤاكلة والمجالسة فعلى حالها. | features/compare.js |
+| cmps:jew-women:a:0 | text | صحيح مسلم 302 | features/compare.js |
+| cmpx:jew-women:b | text | تجعل التوراة الحائض وما تضطجع أو تجلس عليه في حكم النجاسة سبعة أيام. ويبتعد الزوجان الم… | features/compare.js |
+| cmps:jew-women:b:0 | text | شولحان عاروخ، يوريه ديعاه 195:2 | features/compare.js |
+| cmpt:jew-salvation | text | النجاة وغير أهل الدين | features/compare.js |
+| cmpx:jew-salvation:a | text | الإسلام دين الأنبياء جميعاً، ولا يُقبل من أحد بلغته الرسالة دين غيره. | features/compare.js |
+| cmpx:jew-salvation:b | text | لا يلزم غير اليهودي أن يتهوّد. ومن حفظ وصايا نوح السبع إيماناً بأن الله أمر بها في التو… | features/compare.js |
+| cmps:jew-salvation:b:0 | text | ابن ميمون، مشنه توراة، الملوك والحروب 8:11 | features/compare.js |
+| cmpd:ath | text | الإسلام والإلحاد | features/compare.js |
+| cmpd:ath:a | text | الإسلام | features/compare.js |
+| cmpd:ath:b | text | الإلحاد | features/compare.js |
+| cmpd:ath:note | text | الملحدون ليسوا مدرسة واحدة، والمذكور هنا هو الشائع من أقوالهم | features/compare.js |
+| cmpt:ath-creator | text | هل للكون خالق؟ | features/compare.js |
+| cmpx:ath-creator:a | text | للكون خالق واحد. ما كان بعد أن لم يكن فلا بد له من موجد، ولا يوجد الشيء نفسه. | features/compare.js |
+| cmpx:ath-creator:b | text | لا دليل كافياً على وجود إله. ونشأة الكون مسألة يبحثها العلم، والجهل بالسبب لا يثبت خالقاً. | features/compare.js |
+| cmps:ath-creator:b:0 | text | موسوعة ستانفورد للفلسفة، الإلحاد واللاأدرية | features/compare.js |
+| cmpt:ath-first | text | من خلق الخالق؟ | features/compare.js |
+| cmpx:ath-first:a | text | الله هو الأول الذي لا بداية له، فلا يُسأل عمّن خلقه. | features/compare.js |
+| cmpx:ath-first:b | text | إن احتاج كل موجود إلى سبب احتاج الخالق إليه أيضاً. وإن جاز موجود بلا سبب فقد يكون الكون… | features/compare.js |
+| cmps:ath-first:b:0 | text | موسوعة ستانفورد للفلسفة، الحجة الكونية | features/compare.js |
+| cmpt:ath-eternal | text | هل المادة أزلية؟ | features/compare.js |
+| cmpx:ath-eternal:a | text | الكون كله مخلوق، أوجده الله بعد أن لم يكن. | features/compare.js |
+| cmpx:ath-eternal:b | text | لا يلزم عندهم أن يكون للكون بداية مطلقة، فقد لا يكون الانفجار العظيم أول كل شيء. ويرى ب… | features/compare.js |
+| cmps:ath-eternal:b:0 | text | موسوعة ستانفورد للفلسفة، علم الكون واللاهوت | features/compare.js |
+| cmpt:ath-order | text | النظام في الخلق | features/compare.js |
+| cmpx:ath-order:a | text | إتقان الخلق دليل على علم الخالق وحكمته. | features/compare.js |
+| cmpx:ath-order:b | text | النظام نتيجة قوانين الطبيعة، وتعقيد الأحياء نتيجة التطور بالانتقاء الطبيعي، بلا قصد سابق. | features/compare.js |
+| cmps:ath-order:b:0 | text | موسوعة ستانفورد للفلسفة، الحجج الغائية | features/compare.js |
+| cmpt:ath-human | text | أصل الإنسان | features/compare.js |
+| cmpx:ath-human:a | text | خلق الله آدم من طين، وهو أبو البشر. | features/compare.js |
+| cmpx:ath-human:b | text | الإنسان نوع نشأ بالتطور من أسلاف مشتركة مع أحياء أخرى، وعلى هذا علم الأحياء اليوم. | features/compare.js |
+| cmps:ath-human:b:0 | text | موسوعة ستانفورد للفلسفة، الدين والعلم | features/compare.js |
+| cmpt:ath-morals | text | أساس الأخلاق | features/compare.js |
+| cmpx:ath-morals:a | text | للخير والشر معيار ثابت من الله، تشهد له الفطرة والعقل. | features/compare.js |
+| cmpx:ath-morals:b | text | لا تحتاج الأخلاق إلى إله، ويكفي أساساً لها العقل والتعاطف ومصالح الناس. ويرى فلاسفة منه… | features/compare.js |
+| cmps:ath-morals:b:0 | text | موسوعة ستانفورد للفلسفة، الحجج الأخلاقية على وجود الله | features/compare.js |
+| cmpt:ath-evil | text | الشر والألم | features/compare.js |
+| cmpx:ath-evil:a | text | الدنيا دار اختبار بالخير والشر، والجزاء التام في الآخرة. | features/compare.js |
+| cmpx:ath-evil:b | text | كثرة الألم في العالم، ومنه ألم الأطفال والحيوان، لا تتفق مع إله كامل القدرة والرحمة. | features/compare.js |
+| cmps:ath-evil:b:0 | text | موسوعة ستانفورد للفلسفة، مشكلة الشر | features/compare.js |
+| cmpt:ath-unseen | text | لماذا لا نرى الله؟ | features/compare.js |
+| cmpx:ath-unseen:a | text | الله لا يُرى في الدنيا، ويُعرف بآياته في الكون والنفس وبوحيه. | features/compare.js |
+| cmpx:ath-unseen:b | text | لو وُجد إله كامل المحبة لما بقي من يبحث عنه بصدق غير مقتنع بوجوده. ووجود هؤلاء عندهم قر… | features/compare.js |
+| cmps:ath-unseen:b:0 | text | موسوعة ستانفورد للفلسفة، خفاء الله | features/compare.js |
+| cmpt:ath-science | text | العلم والوحي | features/compare.js |
+| cmpx:ath-science:a | text | النظر في الكون عبادة، ولا يتعارض الوحي الثابت مع حقيقة علمية. | features/compare.js |
+| cmpx:ath-science:b | text | المنهج العلمي عندهم أوثق طريق لمعرفة العالم، ويرون أن في الكتب الدينية ما يخالف نتائجه. | features/compare.js |
+| cmps:ath-science:b:0 | text | موسوعة الإنترنت للفلسفة، الإلحاد | features/compare.js |
+| cmpt:ath-purpose | text | الغاية من الحياة | features/compare.js |
+| cmpx:ath-purpose:a | text | خُلق الإنسان لعبادة الله، ولم يُخلق عبثاً. | features/compare.js |
+| cmpx:ath-purpose:b | text | ليس للحياة غاية قررها خالق. ويصنع الإنسان معنى حياته بنفسه، أو يجده في أمور قيّمة في ذا… | features/compare.js |
+| cmps:ath-purpose:b:0 | text | موسوعة ستانفورد للفلسفة، معنى الحياة | features/compare.js |
+| cmpt:ath-choice | text | القدر والاختيار | features/compare.js |
+| cmpx:ath-choice:a | text | للإنسان مشيئة يُحاسب عليها، وهي تحت مشيئة الله وعلمه السابق. | features/compare.js |
+| cmpx:ath-choice:b | text | إن علم إله بكل فعل قبل وقوعه فلا اختيار للإنسان. وهم أنفسهم مختلفون في حرية الإرادة. | features/compare.js |
+| cmps:ath-choice:b:0 | text | موسوعة ستانفورد للفلسفة، العلم السابق وحرية الإرادة | features/compare.js |
+| cmpt:ath-religion | text | من أين جاء الدين؟ | features/compare.js |
+| cmpx:ath-religion:a | text | الدين وحي من الله يوافق الفطرة التي خُلق عليها الناس. | features/compare.js |
+| cmpx:ath-religion:b | text | الأديان من صنع البشر، نشأت من الخوف والحاجة إلى تفسير العالم، وبقيت لأنها تجمع المجتمع. | features/compare.js |
+| cmps:ath-religion:b:0 | text | موسوعة ستانفورد للفلسفة، الدين والعلم | features/compare.js |
+| cmpt:ath-prayer | text | الدعاء | features/compare.js |
+| cmpx:ath-prayer:a | text | الله قريب يجيب من دعاه. والإجابة قد تتأخر، لأن الدنيا دار اختبار لا دار جزاء. | features/compare.js |
+| cmpx:ath-prayer:b | text | لم يثبت بالتجربة أن للدعاء أثراً، وما يقع بعده يُفسَّر بأسبابه الطبيعية. | features/compare.js |
+| cmps:ath-prayer:b:0 | text | موسوعة الإنترنت للفلسفة، الإلحاد | features/compare.js |
+| cmpt:ath-death | text | الموت والحساب | features/compare.js |
+| cmpx:ath-death:a | text | بعد الموت بعث وحساب بالعدل، وجنة ونار. | features/compare.js |
+| cmpx:ath-death:b | text | تنتهي حياة الإنسان بموته، فلا بعث ولا حساب. وعقوبة النار عندهم لا تتفق مع العدل والرحمة. | features/compare.js |
+| cmps:ath-death:b:0 | text | موسوعة الإنترنت للفلسفة، الجحيم | features/compare.js |
+| cmpd:shia | text | السنة والشيعة | features/compare.js |
+| cmpd:shia:a | text | أهل السنة | features/compare.js |
+| cmpd:shia:b | text | الشيعة الاثنا عشرية | features/compare.js |
+| cmpd:shia:note | text | المقصود هنا الشيعة الاثنا عشرية، وبينهم خلاف في بعض المسائل. نُقل قولهم من كتبهم ومواقع… | features/compare.js |
+| cmpt:shia-imama | text | الإمامة والخلافة | features/compare.js |
+| cmpx:shia-imama:a | text | تنعقد الخلافة بالبيعة والشورى، وليست من أركان الإيمان. | features/compare.js |
+| cmpx:shia-imama:b | text | الإمامة منصب من الله لا يكون إلا بالنص، وهي أصل من أصول الدين عندهم. والأئمة اثنا عشر، … | features/compare.js |
+| cmps:shia-imama:b:0 | text | المظفر، عقائد الإمامية، الإمامة، ص 85 | features/compare.js |
+| cmpt:shia-ghadir | text | حديث الغدير | features/compare.js |
+| cmpx:shia-ghadir:a | text | حديث «من كنت مولاه فعلي مولاه» ثابت، والمولى فيه بمعنى المحبة والنصرة، لا الخلافة. | features/compare.js |
+| cmps:shia-ghadir:a:0 | text | جامع الترمذي 3713 | features/compare.js |
+| cmpx:shia-ghadir:b | text | الحديث نص على إمامة علي رضي الله عنه بعد النبي ﷺ، ويرون أن آية التبليغ نزلت في ذلك. | features/compare.js |
+| cmps:shia-ghadir:b:0 | text | الطباطبائي، الميزان، ج 6 ص 48 | features/compare.js |
+| cmpt:shia-isma | text | العصمة | features/compare.js |
+| cmpx:shia-isma:a | text | العصمة للأنبياء، ولا معصوم بعد النبي ﷺ. | features/compare.js |
+| cmpx:shia-isma:b | text | النبي ﷺ وفاطمة والأئمة الاثنا عشر معصومون من الذنب والخطأ والنسيان. | features/compare.js |
+| cmps:shia-isma:b:0 | text | المظفر، عقائد الإمامية، عصمة الإمام، ص 89 | features/compare.js |
+| cmps:shia-isma:b:1 | text | ويكي شيعة، عصمة السيدة الزهراء | features/compare.js |
+| cmpt:shia-ahlbayt | text | من هم أهل البيت؟ | features/compare.js |
+| cmpx:shia-ahlbayt:a | text | أزواج النبي ﷺ من أهل بيته بسياق الآيات، ومعهن علي وفاطمة والحسن والحسين بحديث الكساء. | features/compare.js |
+| cmps:shia-ahlbayt:a:0 | text | صحيح مسلم 2424 | features/compare.js |
+| cmpx:shia-ahlbayt:b | text | أهل البيت في آية التطهير هم أصحاب الكساء، ولا تدخل فيها أزواج النبي ﷺ. ويرون الآية دليل… | features/compare.js |
+| cmps:shia-ahlbayt:b:0 | text | الطباطبائي، الميزان، ج 16 ص 311 | features/compare.js |
+| cmpt:shia-sahaba | text | الصحابة وأمهات المؤمنين | features/compare.js |
+| cmpx:shia-sahaba:a | text | الصحابة كلهم عدول، وأفضلهم أبو بكر ثم عمر ثم عثمان ثم علي. وأزواج النبي ﷺ أمهات المؤمنين. | features/compare.js |
+| cmpx:shia-sahaba:b | text | ليس الصحابة عندهم كلهم عدولاً، وفي كتبهم طعن في عدد من كبارهم. وأفتى خامنئي سنة 2010 بت… | features/compare.js |
+| cmps:shia-sahaba:b:0 | text | فتوى خامنئي في تحريم النيل من رموز أهل السنة | features/compare.js |
+| cmps:shia-sahaba:b:1 | text | ويكي شيعة، عدالة الصحابة | features/compare.js |
+| cmpt:shia-quran | text | حفظ القرآن | features/compare.js |
+| cmpx:shia-quran:a | text | القرآن محفوظ من الزيادة والنقص بإجماع أهل السنة. | features/compare.js |
+| cmpx:shia-quran:b | text | المشهور عند محققيهم، ومنهم الصدوق والخوئي، أن القرآن محفوظ لم يُزد فيه ولم يُنقص منه. و… | features/compare.js |
+| cmps:shia-quran:b:0 | text | الصدوق، الاعتقادات، ص 84 | features/compare.js |
+| cmps:shia-quran:b:1 | text | ويكي شيعة، تحريف القرآن | features/compare.js |
+| cmpt:shia-hadith | text | كتب الحديث | features/compare.js |
+| cmpx:shia-hadith:a | text | أصح الكتب بعد القرآن صحيح البخاري وصحيح مسلم، والسنة قول النبي ﷺ وفعله وتقريره. | features/compare.js |
+| cmpx:shia-hadith:b | text | كتبهم الأربعة: الكافي، ومن لا يحضره الفقيه، والتهذيب، والاستبصار. ولا يحكم الأصوليون من… | features/compare.js |
+| cmps:shia-hadith:b:0 | text | المظفر، أصول الفقه، ج 2 ص 63 | features/compare.js |
+| cmps:shia-hadith:b:1 | text | ويكي شيعة، الكتب الأربعة | features/compare.js |
+| cmpt:shia-mahdi | text | المهدي | features/compare.js |
+| cmpx:shia-mahdi:a | text | رجل صالح من نسل فاطمة، اسمه محمد بن عبد الله، يظهر في آخر الزمان ويملأ الأرض عدلاً. | features/compare.js |
+| cmps:shia-mahdi:a:0 | text | سنن أبي داود 4282 | features/compare.js |
+| cmps:shia-mahdi:a:1 | text | سنن أبي داود 4284 | features/compare.js |
+| cmpx:shia-mahdi:b | text | هو الإمام الثاني عشر محمد بن الحسن العسكري، وُلد سنة 255هـ، وهو حي غائب حتى يأذن الله ب… | features/compare.js |
+| cmps:shia-mahdi:b:0 | text | الكليني، الكافي، ج 1 ص 514 | features/compare.js |
+| cmps:shia-mahdi:b:1 | text | المظفر، عقائد الإمامية، المهدي، ص 111 | features/compare.js |
+| cmpt:shia-muta | text | زواج المتعة | features/compare.js |
+| cmpx:shia-muta:a | text | أُذن فيه أول الأمر، ثم حرّمه النبي ﷺ إلى يوم القيامة. | features/compare.js |
+| cmps:shia-muta:a:0 | text | صحيح مسلم 1406 | features/compare.js |
+| cmpx:shia-muta:b | text | جائز إلى اليوم بمهر معلوم وأجل معلوم. ويقولون إن عمر رضي الله عنه هو الذي منعه. | features/compare.js |
+| cmps:shia-muta:b:0 | text | السيستاني، منهاج الصالحين، ج 3، النكاح المنقطع | features/compare.js |
+| cmps:shia-muta:b:1 | text | ويكي شيعة، آية المتعة | features/compare.js |
+| cmpt:shia-taqiyya | text | التقية | features/compare.js |
+| cmpx:shia-taqiyya:a | text | رخصة عند الإكراه والخوف على النفس، والأصل الصدق. | features/compare.js |
+| cmpx:shia-taqiyya:b | text | مشروعة لدفع الضرر، وقد تجب أو تحرم بحسب الحال. وفي الكافي روايات كثيرة في الحث عليها. | features/compare.js |
+| cmps:shia-taqiyya:b:0 | text | الكليني، الكافي، باب التقية، ج 2 ص 217 | features/compare.js |
+| cmps:shia-taqiyya:b:1 | text | المظفر، عقائد الإمامية، التقية، ص 119 | features/compare.js |
+| cmpt:shia-dua | text | دعاء الأموات والاستغاثة | features/compare.js |
+| cmpx:shia-dua:a | text | الدعاء عبادة لا تُصرف إلا لله، وزيارة القبور للعظة سنة. ولأهل السنة خلاف في التوسل بالن… | features/compare.js |
+| cmpx:shia-dua:b | text | يجيزون نداء النبي ﷺ والأئمة وطلب الحاجة منهم على معنى الشفاعة، ويقولون إن الفاعل هو الل… | features/compare.js |
+| cmps:shia-dua:b:0 | text | مركز آل البيت (الشيعة)، التوسل والاستغاثة | features/compare.js |
+| cmpt:shia-ashura | text | عاشوراء | features/compare.js |
+| cmpx:shia-ashura:a | text | صيامه سنة، شكراً لله على نجاة موسى. ومقتل الحسين رضي الله عنه مصيبة تُقابل بالصبر والاس… | features/compare.js |
+| cmps:shia-ashura:a:0 | text | صحيح البخاري 2004 | features/compare.js |
+| cmpx:shia-ashura:b | text | يوم حزن على الحسين رضي الله عنه، تُقام فيه مجالس العزاء واللطم. وهم مختلفون في التطبير،… | features/compare.js |
+| cmps:shia-ashura:b:0 | text | فتوى خامنئي في التطبير | features/compare.js |
+| cmpt:shia-prayer | text | الأذان والصلاة | features/compare.js |
+| cmpx:shia-prayer:a | text | خمس صلوات لكل منها وقتها، ولا تُجمع إلا لعذر. ولا يُزاد في ألفاظ الأذان. | features/compare.js |
+| cmpx:shia-prayer:b | text | يجيزون جمع الظهر مع العصر والمغرب مع العشاء بلا عذر، ويسجدون على الأرض أو التربة. ويزيد… | features/compare.js |
+| cmps:shia-prayer:b:0 | text | السيستاني، منهاج الصالحين، ج 1، الأذان والإقامة | features/compare.js |
+| cmps:shia-prayer:b:1 | text | السيستاني، الاستفتاءات، الجمع بين الصلاتين | features/compare.js |
+| cmps:shia-prayer:b:2 | text | ويكي شيعة، التربة الحسينية | features/compare.js |
+| cmpt:shia-takfir | text | الحكم على المخالف | features/compare.js |
+| cmpx:shia-takfir:a | text | من شهد الشهادتين فهو مسلم، ولا يُحكم بكفر شخص بعينه إلا بعد قيام الحجة عليه. ولعلماء ال… | features/compare.js |
+| cmpx:shia-takfir:b | text | يفتي مراجعهم اليوم بحرمة دم كل مسلم، سنياً كان أو شيعياً. | features/compare.js |
+| cmps:shia-takfir:b:0 | text | بيان السيستاني، 14 محرم 1428هـ | features/compare.js |
 | cmpp:judas | text | كيف مات يهوذا؟ | features/compare.js |
 | cmpp:census | text | من دفع داود إلى الإحصاء؟ | features/compare.js |
 | cmpp:ahaziah | text | كم كان عمر أخزيا حين ملك؟ | features/compare.js |
